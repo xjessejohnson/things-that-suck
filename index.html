@@ -1,36 +1,92 @@
+<!--
+================================================================================
+PROPRIETARY SOFTWARE & SOURCE CODE NOTICE
+================================================================================
+Website: List of Things That Suck
+Author & Designer: Jesse Johnson
+Copyright: © 2026 - 2027 Jesse Johnson. All Rights Reserved.
+
+LEGAL WARNING:
+This source code, design architecture, and user interface are the exclusive
+proprietary property of Jesse Johnson, protected under United States Copyright
+Law (17 U.S.C. § 101 et seq.), the Digital Millennium Copyright Act (DMCA,
+17 U.S.C. § 1201), and international treaty provisions.
+
+Any unauthorized reproduction, copying, redistribution, reverse engineering,
+scraping, or commercial exploitation of this code without express written
+permission from Jesse Johnson is strictly prohibited and may result in severe
+civil and criminal penalties (including under the Computer Fraud and Abuse Act,
+18 U.S.C. § 1030).
+================================================================================
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- =======================================================================
+         SECTION 1: SEO, WEB CRAWLER & SOCIAL SHARING META TAGS
+         Beginner Note: These tags invisible to regular visitors tell Google,
+         Bing, and social media apps (iMessage, Reddit, X) what your site is
+         about so you rank higher in search results.
+         ======================================================================= -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>List of things that suck</title>
-    <!-- Retro Sierra / 8-bit Pixel Font -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>List of Things That Suck | Anonymous Community Ranker</title>
+    
+    <!-- Search Engine Crawler Instructions -->
+    <meta name="description" content="Where you can anonymously tell the world what sucks! Submit your biggest pet peeves, vote on community entries, and rank the ultimate list of things that suck.">
+    <meta name="keywords" content="things that suck, list of things that suck, anonymous rant, pet peeves list, vote on things that suck, funny community list, daily annoyances">
+    <meta name="author" content="Jesse Johnson">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Open Graph / Social Media Preview Tags (Makes links look great when texted/shared) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="List of Things That Suck">
+    <meta property="og:description" content="Where you can anonymously tell the world what sucks! Add to the list and vote on entries.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="List of Things That Suck">
+    <meta name="twitter:description" content="Where you can anonymously tell the world what sucks!">
+
+    <!-- =======================================================================
+         SECTION 2: EXTERNAL FONTS & DATABASE LIBRARY
+         Beginner Note: 'preconnect' speeds up font loading. 'defer' on the
+         Supabase script prevents the database library from slowing down the
+         initial visual load of your black background and title.
+         ======================================================================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <!-- Supabase Client Library -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
+    <!-- =======================================================================
+         SECTION 3: CSS STYLING (VISUAL DESIGN & MOBILE LAYOUT)
+         Beginner Note: Everything inside <style> controls colors, spacing,
+         font sizes, and how the site adapts to mobile phones vs. desktop screens.
+         ======================================================================= -->
     <style>
+        /* Color Palette Variables - Change a color here to update it everywhere */
         :root {
             --bg-color: #000000;
             --card-bg: #0d0d0d;
-            --border-color: #1a1a1a;
-            --border-focus: #333333;
+            --border-color: #1f1f1f;
+            --border-focus: #444444;
             --text-primary: #ffffff;
             --text-secondary: #888888;
             --accent-red: #ff3333;
             --accent-green: #00ff66;
-            --btn-hover: #161616;
-            --touch-target: 44px; /* Optimal iOS/Android tap targets */
+            --btn-hover: #181818;
+            --touch-target: 46px; /* 46px height makes buttons easy to tap on phones */
         }
 
+        /* Reset browser defaults so the site looks identical on iPhone, Android, and PC */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            -webkit-tap-highlight-color: transparent; /* Smooth mobile tap */
+            -webkit-tap-highlight-color: transparent;
         }
 
+        /* Main Page Background & Alignment */
         body {
             background-color: var(--bg-color);
             color: var(--text-primary);
@@ -43,54 +99,58 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        .container {
+        /* Main Content Wrapper (Keeps content centered and readable) */
+        main.container {
             width: 100%;
-            max-width: 500px; /* Snug, clean container width for mobile */
-            margin-top: 10px;
+            max-width: 540px;
+            margin-top: 12px;
             flex: 1;
         }
 
         /* Old-school Sierra / Arcade Pixel Font Title */
         h1.retro-title {
             font-family: 'Press Start 2P', monospace !important;
-            font-size: 1.15rem !important;
+            font-size: clamp(1rem, 4.5vw, 1.3rem) !important; /* Automatically scales on small phones */
             text-align: center;
             line-height: 1.6;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             color: #ffffff !important;
             text-shadow: 2px 2px 0px var(--accent-red) !important;
             text-transform: uppercase;
         }
 
+        /* Subtitle Catchline under the main title */
         .catchline {
             text-align: center;
-            color: #aaaaaa;
-            font-size: 0.9rem;
+            color: #d4d4d4;
+            font-size: 0.95rem;
             font-weight: 500;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             line-height: 1.4;
-            padding: 0 10px;
+            padding: 0 8px;
         }
 
+        /* Red Warning Box for Rules */
         .warning-banner {
-            background-color: rgba(255, 51, 51, 0.03);
-            border: 1px dashed var(--accent-red);
+            background-color: rgba(255, 51, 51, 0.04);
+            border: 1px dashed rgba(255, 51, 51, 0.6);
             color: var(--accent-red);
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             text-align: center;
             padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            line-height: 1.4;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            line-height: 1.45;
         }
 
+        /* Top Input Box Container */
         .input-section {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 14px;
             border-radius: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 22px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
         .input-container {
@@ -99,14 +159,16 @@
             gap: 8px;
         }
 
+        /* Where users type their entry */
         input[type="text"] {
             flex-grow: 1;
+            min-width: 0; /* Prevents overflow on narrow mobile screens */
             background-color: #000000;
             border: 1px solid var(--border-color);
             color: var(--text-primary);
-            padding: 12px 14px;
+            padding: 0 14px;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 16px; /* 16px prevents iOS Safari from auto-zooming when tapping the box */
             outline: none;
             height: var(--touch-target);
             transition: border-color 0.2s, box-shadow 0.2s;
@@ -114,25 +176,31 @@
 
         input[type="text"]:focus {
             border-color: var(--border-focus);
-            box-shadow: 0 0 8px rgba(255, 51, 51, 0.15);
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.15);
         }
 
+        /* White Submit Button */
         button.submit-btn {
             background-color: var(--text-primary);
             color: var(--bg-color);
             border: none;
-            padding: 0 20px;
+            padding: 0 18px;
             border-radius: 8px;
             font-weight: 700;
             font-size: 0.9rem;
             cursor: pointer;
             text-transform: uppercase;
             height: var(--touch-target);
-            transition: transform 0.1s, opacity 0.2s;
+            flex-shrink: 0;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        button.submit-btn:hover {
+            background-color: #e0e0e0;
         }
 
         button.submit-btn:active {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
         button.submit-btn:disabled {
@@ -140,7 +208,7 @@
             cursor: not-allowed;
         }
 
-        /* Modernized List Cards */
+        /* Individual List Entry Cards */
         .entry-item {
             display: flex;
             justify-content: space-between;
@@ -150,8 +218,7 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             margin-bottom: 10px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s;
+            gap: 12px;
         }
 
         .entry-content {
@@ -159,12 +226,14 @@
             gap: 10px;
             font-size: 0.98rem;
             align-items: flex-start;
-            padding-right: 8px;
+            flex: 1;
+            min-width: 0;
         }
 
         .entry-number {
             color: var(--text-secondary);
             font-weight: 700;
+            flex-shrink: 0;
         }
 
         .entry-text {
@@ -173,27 +242,27 @@
             line-height: 1.4;
         }
 
+        /* Upvote / Downvote Button Group */
         .vote-container {
             display: flex;
             gap: 6px;
             flex-shrink: 0;
         }
 
-        /* Pill Style Touch Buttons */
         .vote-btn {
             background-color: #000000;
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
-            height: 36px;
-            padding: 0 10px;
+            min-height: 38px;
+            padding: 0 11px;
             border-radius: 8px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 4px;
-            font-size: 0.8rem;
+            gap: 5px;
+            font-size: 0.82rem;
             font-weight: 600;
-            transition: all 0.2s;
+            transition: all 0.15s ease;
         }
 
         .vote-btn:hover {
@@ -201,27 +270,34 @@
             color: var(--text-primary);
         }
 
+        .vote-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Green highlight when user upvotes */
         .vote-btn.active-up {
             border-color: var(--accent-green);
             color: var(--accent-green);
-            background-color: rgba(0, 255, 102, 0.08);
+            background-color: rgba(0, 255, 102, 0.1);
         }
 
+        /* Red highlight when user downvotes */
         .vote-btn.active-down {
             border-color: var(--accent-red);
             color: var(--accent-red);
-            background-color: rgba(255, 51, 51, 0.08);
+            background-color: rgba(255, 51, 51, 0.1);
         }
 
+        /* Bottom Copyright Footer */
         footer {
             width: 100%;
-            max-width: 500px;
+            max-width: 540px;
             text-align: center;
-            padding: 24px 0;
-            margin-top: 30px;
-            border-top: 1px solid #111111;
+            padding: 24px 0 16px 0;
+            margin-top: 32px;
+            border-top: 1px solid #141414;
             color: var(--text-secondary);
-            font-size: 0.75rem;
+            font-size: 0.78rem;
         }
 
         footer a {
@@ -234,7 +310,7 @@
             color: var(--accent-red);
         }
 
-        /* Modern Bottom Sheet Legal Dialog for Mobile */
+        /* Legal Disclaimer Pop-Up Modal */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -242,7 +318,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
+            background-color: rgba(0, 0, 0, 0.88);
             justify-content: center;
             align-items: center;
             padding: 16px;
@@ -251,13 +327,13 @@
 
         .modal-box {
             background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            max-width: 420px;
+            border: 1px solid var(--border-focus);
+            border-radius: 14px;
+            max-width: 440px;
             width: 100%;
             padding: 24px;
             color: var(--text-primary);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
         }
 
         .modal-title {
@@ -266,7 +342,6 @@
             margin-bottom: 12px;
             color: var(--accent-red);
             text-transform: uppercase;
-            letter-spacing: 0.05em;
         }
 
         .modal-text {
@@ -288,40 +363,46 @@
             text-transform: uppercase;
             font-size: 0.85rem;
         }
-
-        .modal-close-btn:hover {
-            background-color: #dddddd;
-        }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1 class="retro-title">List of things that suck</h1>
-        <p class="catchline">Where you can anonymously tell the world what sucks!</p>
-        
-        <div class="warning-banner">
-            No racial, derogatory, or hate speech allowed. Our database will block these inputs; if they are bypassed, your IP will be banned.
-        </div>
+    <!-- =======================================================================
+         SECTION 4: HTML PAGE STRUCTURE (WHAT VISITORS SEE ON SCREEN)
+         Beginner Note: <main> holds the title, warning, input box, and the
+         empty <div id="entries-list"> where database items are injected.
+         ======================================================================= -->
+    <main class="container">
+        <header>
+            <h1 class="retro-title">List of things that suck</h1>
+            <p class="catchline">Where you can anonymously tell the world what sucks!</p>
+            
+            <div class="warning-banner">
+                No racial, derogatory, or hate speech allowed. Our database will block these inputs; if they are bypassed, your IP will be banned.
+            </div>
+        </header>
 
-        <div class="input-section">
+        <!-- User Submission Box (No numbering prefix, includes example placeholder) -->
+        <section class="input-section" aria-label="Submit a new entry">
             <div class="input-container">
-                <input type="text" id="suck-input" maxlength="150" placeholder="Example Input: My boss" autocomplete="off">
+                <input type="text" id="suck-input" maxlength="150" placeholder="Example Input: My boss" autocomplete="off" aria-label="Enter something that sucks">
                 <button type="button" class="submit-btn" id="submit-btn">Submit</button>
             </div>
-        </div>
+        </section>
 
-        <div id="entries-list"></div>
-    </div>
+        <!-- Dynamic List Container: Stays completely blank until entries exist -->
+        <section id="entries-list" aria-live="polite"></section>
+    </main>
 
+    <!-- Copyright Footer with Clickable Name -->
     <footer>
-        &copy; 2026 - 2027 <a id="legal-link">Jesse Johnson</a>. All rights reserved.
+        &copy; 2026 - 2027 <a id="legal-link" role="button" tabindex="0">Jesse Johnson</a>. All rights reserved.
     </footer>
 
-    <!-- Legal Disclaimer Modal -->
-    <div class="modal-overlay" id="legal-modal">
+    <!-- Legal Disclaimer Modal (Hidden until "Jesse Johnson" is clicked) -->
+    <div class="modal-overlay" id="legal-modal" role="dialog" aria-modal="true">
         <div class="modal-box">
-            <div class="modal-title">⚖️ Legal Disclaimer & Terms of Use</div>
+            <div class="modal-title">⚖️ Legal Disclaimer &amp; Terms of Use</div>
             <div class="modal-text">
                 <p style="margin-bottom: 10px;">
                     While this website is designed and copyrighted by <strong>Jesse Johnson</strong>, he assumes <strong>zero responsibility or liability</strong> for the entries submitted by anonymous guests.
@@ -333,26 +414,25 @@
                     In accordance with <strong>47 U.S.C. &sect; 230 (Section 230 of the Communications Decency Act)</strong>, the operator of this interactive computer service shall not be treated as the publisher or speaker of any information provided by third-party anonymous users.
                 </p>
             </div>
-            <button type="button" class="modal-close-btn" id="close-modal-btn">I Understand & Close</button>
+            <button type="button" class="modal-close-btn" id="close-modal-btn">I Understand &amp; Close</button>
         </div>
     </div>
 
+    <!-- =======================================================================
+         SECTION 5: JAVASCRIPT APPLICATION LOGIC
+         Beginner Note: This script connects to your Supabase database, loads
+         your banned-words.txt file, checks for duplicates, enforces the
+         progressive cooldown timer, and handles upvoting/downvoting.
+         ======================================================================= -->
     <script>
+        // --- 5A. DATABASE CREDENTIALS ---
         const SUPABASE_URL = "https://yynfqzjdhjimxsmvgbqx.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5bmZxempkaGppbXhzbXZnYnF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTMwNzYsImV4cCI6MjExMjkyOTA3Nn0.FG5GHQZf_-qH7RTv6D5_lhtBqLXzoIc8w_Y1ZddIFdA"; 
 
         let db = null;
-        try {
-            if (window.supabase) {
-                db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            }
-        } catch (err) {
-            console.error("Supabase init error:", err);
-        }
-
-        const COOLDOWN_TIME = 60 * 1000; // 60s cooldown
         let compiledBannedWordsRegex = null;
 
+        // --- 5B. BUTTON & KEYBOARD LISTENERS ---
         document.getElementById("submit-btn").addEventListener("click", submitEntry);
         document.getElementById("suck-input").addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
@@ -361,6 +441,7 @@
             }
         });
 
+        // --- 5C. LEGAL POP-UP MODAL CONTROLS ---
         const legalModal = document.getElementById("legal-modal");
         document.getElementById("legal-link").addEventListener("click", function(e) {
             e.preventDefault();
@@ -375,26 +456,42 @@
             }
         });
 
+        // --- 5D. FAST STARTUP INITIALIZATION ---
+        // Beginner Note: Runs as soon as the HTML finishes loading. It initializes
+        // Supabase and loads both the ban list and database entries in parallel for speed.
         document.addEventListener("DOMContentLoaded", async () => {
-            await loadBannedWords();
-            fetchEntries();
+            try {
+                if (window.supabase) {
+                    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                }
+            } catch (err) {
+                console.error("Supabase initialization error:", err);
+            }
+
+            // Load banned-words.txt and database entries simultaneously
+            await Promise.all([
+                loadBannedWords(),
+                fetchEntries()
+            ]);
         });
 
+        // --- 5E. BANNED WORDS LOADER (Reads banned-words.txt from your GitHub) ---
         async function loadBannedWords() {
             try {
-                const response = await fetch('banned-words.txt?t=' + Date.now());
+                const response = await fetch('banned-words.txt');
                 if (!response.ok) {
                     useFailsafeRegex();
                     return;
                 }
                 const rawText = await response.text();
                 
+                // Ignore '#' comment lines, split by commas/spaces, and clean up words
                 const wordsArray = rawText.split('\n')
                     .map(line => line.trim())
                     .filter(line => line.length > 0 && !line.startsWith('#'))
                     .flatMap(line => line.split(','))
                     .flatMap(item => item.trim().split(/\s+/))
-                    .map(word => word.trim().replace(/[^a-zA-Z0-9_*]/g, ''))
+                    .map(word => word.trim().replace(/[^a-zA-Z0-9_*'-]/g, ''))
                     .filter(word => word.length > 0);
 
                 if (wordsArray.length === 0) {
@@ -402,18 +499,21 @@
                     return;
                 }
 
+                // Build a fast, case-insensitive RegEx pattern matching whole words
                 const escapedWords = wordsArray.map(w => w.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'));
                 compiledBannedWordsRegex = new RegExp('\\b(' + escapedWords.join('|') + ')\\b', 'i');
             } catch (err) {
-                console.error("Failed to load banned-words.txt, using fallback:", err);
+                console.error("Error loading banned-words.txt, activating backup filter:", err);
                 useFailsafeRegex();
             }
         }
 
+        // Backup filter in case banned-words.txt is ever missing
         function useFailsafeRegex() {
-            compiledBannedWordsRegex = /\b(nigger|niggers|nigga|niggas|faggot|faggots|fag|fags|bitch|bitches|cunt|cunts|retard|retards|retarded|kike)\b/i;
+            compiledBannedWordsRegex = /\b(nigger|niggers|nigga|niggas|faggot|faggots|fag|fags|bitch|bitches|cunt|cunts|retard|retards|retarded|kike|jehovah|allah)\b/i;
         }
 
+        // --- 5F. FETCH & DISPLAY ENTRIES FROM SUPABASE ---
         async function fetchEntries() {
             const listContainer = document.getElementById("entries-list");
             if (!db) return;
@@ -426,14 +526,15 @@
 
                 if (error) {
                     console.error("Fetch error:", error);
-                    listContainer.innerHTML = `<div style="color: var(--accent-red); text-align: center; font-size: 0.85rem; padding: 20px;">Unable to load entries: ${error.message}</div>`;
                     return;
                 }
 
                 listContainer.innerHTML = "";
 
+                // If database has 0 entries, leave the list area completely blank
                 if (!data || data.length === 0) return;
 
+                // Loop through entries and build numbered HTML cards (1., 2., 3...)
                 data.forEach((entry, index) => {
                     const itemNumber = index + 1;
                     const userVote = localStorage.getItem(`vote_state_${entry.id}`) || null;
@@ -445,10 +546,10 @@
                                 <span class="entry-text">${escapeHTML(entry.content)}</span>
                             </div>
                             <div class="vote-container">
-                                <button class="vote-btn ${userVote === 'up' ? 'active-up' : ''}" onclick="handleVote(${entry.id}, 'up')">
+                                <button type="button" class="vote-btn ${userVote === 'up' ? 'active-up' : ''}" onclick="handleVote(${entry.id}, 'up')" aria-label="Upvote">
                                     ▲ <span>${entry.upvotes || 0}</span>
                                 </button>
-                                <button class="vote-btn ${userVote === 'down' ? 'active-down' : ''}" onclick="handleVote(${entry.id}, 'down')">
+                                <button type="button" class="vote-btn ${userVote === 'down' ? 'active-down' : ''}" onclick="handleVote(${entry.id}, 'down')" aria-label="Downvote">
                                     ▼ <span>${entry.downvotes || 0}</span>
                                 </button>
                             </div>
@@ -457,17 +558,18 @@
                     listContainer.insertAdjacentHTML('beforeend', entryHtml);
                 });
             } catch (err) {
-                console.error("Fetch exception:", err);
+                console.error("Unexpected fetch exception:", err);
             }
         }
 
+        // --- 5G. SUBMIT NEW ENTRY (With Ban Check, Progressive Timer & Duplicate Check) ---
         async function submitEntry() {
             const inputField = document.getElementById("suck-input");
             const rawInput = inputField.value.trim();
 
             if (!rawInput) return;
 
-            // 1. Check against banned-words.txt
+            // Step 1: Check input against banned-words.txt
             if (!compiledBannedWordsRegex) {
                 await loadBannedWords();
             }
@@ -478,11 +580,12 @@
             }
 
             if (!db) {
-                alert("Database offline. Please reload.");
+                alert("Database connection is initializing. Please try again in a moment.");
                 return;
             }
 
-            // 2. Progressive Cooldown Check (First 3 free, then 30s, 60s, 90s...)
+            // Step 2: Progressive Cooldown Timer
+            // Beginner Note: First 3 entries are instant. Entry 4 waits 30s, Entry 5 waits 60s (+30s each time).
             const now = Date.now();
             const nextAllowedTime = parseInt(localStorage.getItem("next_allowed_submit_time") || "0", 10);
             if (now < nextAllowedTime) {
@@ -491,7 +594,7 @@
                 return;
             }
 
-            // 3. Duplicate Check
+            // Step 3: Check if entry already exists on the page
             const lowerInput = rawInput.toLowerCase();
             const existingTexts = Array.from(document.querySelectorAll('.entry-text')).map(el => el.innerText.trim().toLowerCase());
             if (existingTexts.includes(lowerInput)) {
@@ -504,6 +607,7 @@
             submitBtn.disabled = true;
 
             try {
+                // Step 4: Save to Supabase Database
                 const { error } = await db
                     .from('entries')
                     .insert([{ content: rawInput }]);
@@ -519,7 +623,7 @@
                     return;
                 }
 
-                // Increment submission counter and calculate next wait timer
+                // Step 5: Update user's submission counter and set next timer if >= 3 entries
                 let submitCount = parseInt(localStorage.getItem("user_submit_count") || "0", 10) + 1;
                 localStorage.setItem("user_submit_count", submitCount.toString());
 
@@ -532,16 +636,21 @@
                 submitBtn.disabled = false;
                 fetchEntries();
             } catch (err) {
-                alert("Network error. Try again.");
+                alert("Network error. Please try again.");
                 submitBtn.disabled = false;
             }
         }
 
+        // --- 5H. VOTING LOGIC (Mutually Exclusive Upvote/Downvote Toggle) ---
+        // Beginner Note: Prevents voting both up and down on the same item,
+        // and allows users to switch their vote or click again to undo it.
         async function handleVote(id, requestedVote) {
+            if (!db) return;
             const voteKey = `vote_state_${id}`;
             const currentVote = localStorage.getItem(voteKey);
 
             if (currentVote === requestedVote) {
+                // User tapped their active vote again -> Undo vote
                 if (requestedVote === 'up') {
                     await db.rpc('decrement_upvote', { entry_id: id });
                 } else {
@@ -549,6 +658,7 @@
                 }
                 localStorage.removeItem(voteKey);
             } else if (currentVote && currentVote !== requestedVote) {
+                // User changed their mind -> Remove old vote and add new vote
                 if (requestedVote === 'up') {
                     await db.rpc('decrement_downvote', { entry_id: id });
                     await db.rpc('upvote_entry', { entry_id: id });
@@ -558,6 +668,7 @@
                 }
                 localStorage.setItem(voteKey, requestedVote);
             } else {
+                // First time voting on this item
                 if (requestedVote === 'up') {
                     await db.rpc('upvote_entry', { entry_id: id });
                 } else {
@@ -569,6 +680,7 @@
             fetchEntries();
         }
 
+        // --- 5I. SECURITY SANITIZER (Prevents users from injecting HTML/JavaScript code) ---
         function escapeHTML(str) {
             return str.replace(/[&<>'"]/g, 
                 tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
