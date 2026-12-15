@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>List of things that suck</title>
     <!-- Retro Sierra / 8-bit Pixel Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <!-- Supabase Client Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -42,14 +44,15 @@
         }
 
         /* Old-school Sierra / Arcade Pixel Font Title */
-        h1 {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 1.25rem;
+        h1.retro-title {
+            font-family: 'Press Start 2P', 'Courier New', monospace !important;
+            font-size: 1.15rem;
             text-align: center;
-            line-height: 1.6;
-            margin-bottom: 20px;
+            line-height: 1.7;
+            margin-bottom: 24px;
             color: #ffffff;
-            text-shadow: 3px 3px #ff3333;
+            text-shadow: 2px 2px 0px var(--accent-red);
+            letter-spacing: -0.05em;
         }
 
         .warning-banner {
@@ -188,7 +191,7 @@
 <body>
 
     <div class="container">
-        <h1>List of things that suck</h1>
+        <h1 class="retro-title">List of things that suck</h1>
         <div class="warning-banner">
             No racial, derogatory, or hate speech allowed. Our database will block these inputs; if they are bypassed, your IP will be banned.
         </div>
@@ -207,9 +210,7 @@
 
     <script>
         const SUPABASE_URL = "https://yynfqzjdhjimxsmvgbqx.supabase.co";
-        
-        // This public public anon key is safe for public git repository usage
-        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5bmZxempkaGppbXNzbXZnYnF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MDMyMjA4MDAsImV4cCI6MjAyMjE5NjgAwMH0.your-signature"; 
+        const SUPABASE_ANON_KEY = "sb_publishable_ep2923c5jTokXu1EypeJ4A__Bhm0tWe"; 
 
         let db = null;
         try {
@@ -245,6 +246,7 @@
 
                 if (error) {
                     console.error("Database read error:", error);
+                    listContainer.innerHTML = `<div style="color: var(--accent-red); text-align: center; font-size: 0.85rem; padding: 20px;">Unable to load entries: ${error.message}</div>`;
                     return;
                 }
 
