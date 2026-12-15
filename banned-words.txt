@@ -1,0 +1,69 @@
+# ==============================================================================
+# 🛑 OFFICIAL DYNAMIC BAN LIST - LIST OF THINGS THAT SUCK
+# ==============================================================================
+# DEVELOPER INSTRUCTIONS:
+# - Capitalization does not matter (the code reads all cases).
+# - Keep words separated by commas or spaces.
+# - Lines beginning with a '#' are ignored by the site code.
+# ==============================================================================
+
+
+# ==============================================================================
+# CATEGORY 1: RACIAL, ETHNIC & XENOPHOBIC SLURS
+# ==============================================================================
+nigger, niggers, nigga, niggas
+nigg3r, n1gger, n1gga, nigg4
+kike, kikes, k1ke, goyim
+chink, chinks, ch1nk, gook
+gooks, wetback, wetbacks, spic
+spics, sp1c, spik, beaner
+beaners, coon, coons, c00n
+darkie, darkies, golliwog, raghead
+ragheads, towelhead, towelheads, cameljockey
+paki, pakis, chinaman, jap
+japs, zipperhead, redskin, redskins
+injun, injuns, squaw, honky
+honkies, cracker, crackers, whitey
+peckerwood, wop, wops, dago
+dagos, guido, guidos, greaseball
+polack, polacks, kraut, krauts
+boche, mick, micks, paddy
+gypsy, gypsies, gyp, pikey
+# ---> ENTER NEW RACIAL / ETHNIC WORDS BELOW THIS LINE <---
+
+
+
+# ==============================================================================
+# CATEGORY 2: DEROGATORY, HOMOPHOBIC & TRANSPHOBIC SLURS
+# ==============================================================================
+fag, fags, faggot, faggots
+f4ggot, f4g, faggy, faggit
+dyke, dykes, d1ke, bull-dyke
+tranny, trannies, tr4nny, shemale
+shemales, ladyboy, he-she, sherm
+lesbo, lesbos, homo, homos
+poof, poofter, queer, battyboy
+fudgepacker, carpetmuncher, muffdiver, sodomite
+# ---> ENTER NEW DEROGATORY / LGBTQ+ SLURS BELOW THIS LINE <---
+
+
+
+# ==============================================================================
+# CATEGORY 3: ABLEIST & INTELLECTUAL SLURS
+# ==============================================================================
+retard, retards, retarded, r3tard
+ret4rd, tard, tards, libtard
+conservatard, mongoloid, mong, spaz
+spastic, cripple, crippled, midget
+midgets, schizo, derp, windowlicker
+shortbus, autist, sperg, vegetable
+# ---> ENTER NEW ABLEIST WORDS BELOW THIS LINE <---
+
+
+
+# ==============================================================================
+# CATEGORY 4: RELIGIOUS MODERATION & TARGETED HARASSMENT
+# ==============================================================================
+jehovah, jehovahs, jehovahs-witness, jehovahs-witnesses
+allah, alah, jw, jws
+# ---> ENTER NEW RELIGIOUS WORDS BELOW THIS LINE <---
