@@ -33,7 +33,9 @@
             color: var(--text-primary);
             padding: 20px;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
@@ -41,15 +43,15 @@
             width: 100%;
             max-width: 600px;
             margin-top: 20px;
+            flex: 1;
         }
 
-        /* Old-school Sierra / Arcade Pixel Font Title */
         h1.retro-title {
             font-family: 'Press Start 2P', monospace !important;
             font-size: 1.25rem !important;
             text-align: center;
             line-height: 1.7;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             color: #ffffff !important;
             text-shadow: 3px 3px 0px var(--accent-red) !important;
             text-transform: uppercase;
@@ -57,10 +59,10 @@
 
         .catchline {
             text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            font-weight: 500;
-            margin-bottom: 24px;
+            color: #cccccc;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 20px;
             line-height: 1.4;
         }
 
@@ -88,13 +90,6 @@
             display: flex;
             align-items: center;
             gap: 10px;
-        }
-
-        .next-number {
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            min-width: 24px;
         }
 
         input[type="text"] {
@@ -179,21 +174,101 @@
             align-items: center;
             gap: 4px;
             font-size: 0.85rem;
+            transition: all 0.2s;
         }
 
         .vote-btn:hover {
             background-color: var(--btn-hover);
-            color: var(--text-primary);
         }
 
-        .upvote-btn:hover {
+        /* Active highlight when clicked */
+        .vote-btn.active-up {
             border-color: var(--accent-green);
             color: var(--accent-green);
+            background-color: rgba(0, 255, 102, 0.1);
         }
 
-        .downvote-btn:hover {
+        .vote-btn.active-down {
             border-color: var(--accent-red);
             color: var(--accent-red);
+            background-color: rgba(255, 51, 51, 0.1);
+        }
+
+        footer {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            padding: 30px 0 15px 0;
+            margin-top: 40px;
+            border-top: 1px solid #1a1a1a;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        footer a:hover {
+            color: var(--accent-red);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-box {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            max-width: 480px;
+            width: 100%;
+            padding: 24px;
+            color: var(--text-primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--accent-red);
+            text-transform: uppercase;
+        }
+
+        .modal-text {
+            font-size: 0.88rem;
+            color: #cccccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-close-btn {
+            background-color: var(--text-primary);
+            color: var(--bg-color);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        .modal-close-btn:hover {
+            background-color: #dddddd;
         }
     </style>
 </head>
@@ -201,7 +276,7 @@
 
     <div class="container">
         <h1 class="retro-title">List of things that suck</h1>
-        <div class="catchline">Where you can anonymously tell the world what sucks!</div>
+        <p class="catchline">Where you can anonymously tell the world what sucks!</p>
         
         <div class="warning-banner">
             No racial, derogatory, or hate speech allowed. Our database will block these inputs; if they are bypassed, your IP will be banned.
@@ -209,14 +284,35 @@
 
         <div class="input-section">
             <div class="input-container">
-                <span class="next-number" id="next-num">1.</span>
-                <input type="text" id="suck-input" maxlength="150" placeholder="Enter something that sucks..." autocomplete="off">
+                <input type="text" id="suck-input" maxlength="150" placeholder="Example Input: My boss" autocomplete="off">
                 <button type="button" class="submit-btn" id="submit-btn">Submit</button>
             </div>
         </div>
 
-        <!-- Completely blank until entries exist -->
         <div id="entries-list"></div>
+    </div>
+
+    <footer>
+        &copy; 2026 - 2027 <a id="legal-link">Jesse Johnson</a>. All rights reserved.
+    </footer>
+
+    <!-- Legal Disclaimer Modal -->
+    <div class="modal-overlay" id="legal-modal">
+        <div class="modal-box">
+            <div class="modal-title">⚖️ Legal Disclaimer & Terms of Use</div>
+            <div class="modal-text">
+                <p style="margin-bottom: 10px;">
+                    While this website is designed and copyrighted by <strong>Jesse Johnson</strong>, he assumes <strong>zero responsibility or liability</strong> for the entries submitted by anonymous guests.
+                </p>
+                <p style="margin-bottom: 10px;">
+                    This platform is provided strictly on an "AS-IS" basis for <strong>entertainment, satire, and parody purposes only</strong>. All entries represent the sole opinions of the anonymous users who post them and do not reflect the views of the creator.
+                </p>
+                <p>
+                    In accordance with <strong>47 U.S.C. &sect; 230 (Section 230 of the Communications Decency Act)</strong>, the operator of this interactive computer service shall not be treated as the publisher or speaker of any information provided by third-party anonymous users.
+                </p>
+            </div>
+            <button type="button" class="modal-close-btn" id="close-modal-btn">I Understand & Close</button>
+        </div>
     </div>
 
     <script>
@@ -229,17 +325,30 @@
                 db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             }
         } catch (err) {
-            console.error("Supabase initialization error:", err);
+            console.error("Supabase init error:", err);
         }
 
-        const COOLDOWN_TIME = 60 * 1000; // 60 seconds
+        const COOLDOWN_TIME = 60 * 1000; // 60s cooldown
 
-        // Event listeners
         document.getElementById("submit-btn").addEventListener("click", submitEntry);
         document.getElementById("suck-input").addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
                 e.preventDefault();
                 submitEntry();
+            }
+        });
+
+        const legalModal = document.getElementById("legal-modal");
+        document.getElementById("legal-link").addEventListener("click", function(e) {
+            e.preventDefault();
+            legalModal.style.display = "flex";
+        });
+        document.getElementById("close-modal-btn").addEventListener("click", function() {
+            legalModal.style.display = "none";
+        });
+        legalModal.addEventListener("click", function(e) {
+            if (e.target === legalModal) {
+                legalModal.style.display = "none";
             }
         });
 
@@ -256,22 +365,19 @@
                     .order('id', { ascending: true });
 
                 if (error) {
-                    console.error("Database read error:", error);
+                    console.error("Fetch error:", error);
                     listContainer.innerHTML = `<div style="color: var(--accent-red); text-align: center; font-size: 0.85rem; padding: 20px;">Unable to load entries: ${error.message}</div>`;
                     return;
                 }
 
                 listContainer.innerHTML = "";
 
-                if (!data || data.length === 0) {
-                    document.getElementById("next-num").innerText = "1.";
-                    return;
-                }
-
-                document.getElementById("next-num").innerText = (data.length + 1) + ".";
+                if (!data || data.length === 0) return;
 
                 data.forEach((entry, index) => {
                     const itemNumber = index + 1;
+                    const userVote = localStorage.getItem(`vote_state_${entry.id}`) || null;
+
                     const entryHtml = `
                         <div class="entry-item">
                             <div class="entry-content">
@@ -279,10 +385,10 @@
                                 <span class="entry-text">${escapeHTML(entry.content)}</span>
                             </div>
                             <div class="vote-container">
-                                <button class="vote-btn upvote-btn" onclick="vote(${entry.id}, 'up')">
+                                <button class="vote-btn ${userVote === 'up' ? 'active-up' : ''}" onclick="handleVote(${entry.id}, 'up')">
                                     ▲ <span>${entry.upvotes || 0}</span>
                                 </button>
-                                <button class="vote-btn downvote-btn" onclick="vote(${entry.id}, 'down')">
+                                <button class="vote-btn ${userVote === 'down' ? 'active-down' : ''}" onclick="handleVote(${entry.id}, 'down')">
                                     ▼ <span>${entry.downvotes || 0}</span>
                                 </button>
                             </div>
@@ -291,7 +397,7 @@
                     listContainer.insertAdjacentHTML('beforeend', entryHtml);
                 });
             } catch (err) {
-                console.error("Fetch error:", err);
+                console.error("Fetch exception:", err);
             }
         }
 
@@ -302,20 +408,18 @@
             if (!rawInput) return;
 
             if (!db) {
-                alert("Database connection offline. Please reload the page.");
+                alert("Database offline. Please reload.");
                 return;
             }
 
-            // Cooldown check
             const lastSubmit = localStorage.getItem("last_submit_timestamp");
             const now = Date.now();
             if (lastSubmit && (now - lastSubmit < COOLDOWN_TIME)) {
                 const secondsLeft = Math.ceil((COOLDOWN_TIME - (now - lastSubmit)) / 1000);
-                alert(`Please wait ${secondsLeft} seconds before submitting another entry.`);
+                alert(`Please wait ${secondsLeft} seconds before submitting again.`);
                 return;
             }
 
-            // Client side duplicate verification
             const lowerInput = rawInput.toLowerCase();
             const existingTexts = Array.from(document.querySelectorAll('.entry-text')).map(el => el.innerText.trim().toLowerCase());
             if (existingTexts.includes(lowerInput)) {
@@ -348,28 +452,45 @@
                 localStorage.setItem("last_submit_timestamp", Date.now());
                 fetchEntries();
             } catch (err) {
-                alert("System connection error. Try again.");
+                alert("Network error. Try again.");
                 submitBtn.disabled = false;
             }
         }
 
-        async function vote(id, type) {
-            const functionName = type === 'up' ? 'upvote_entry' : 'downvote_entry';
-            const votedKey = `voted_${type}_${id}`;
+        // Smart Reddit-style voting handler
+        async function handleVote(id, requestedVote) {
+            const voteKey = `vote_state_${id}`;
+            const currentVote = localStorage.getItem(voteKey);
 
-            if (localStorage.getItem(votedKey)) {
-                alert("You have already voted on this entry!");
-                return;
-            }
-
-            const { error } = await db.rpc(functionName, { entry_id: id });
-
-            if (error) {
-                alert("Database error registering vote: " + error.message);
+            if (currentVote === requestedVote) {
+                // User clicked their active vote again: cancel it
+                if (requestedVote === 'up') {
+                    await db.rpc('decrement_upvote', { entry_id: id });
+                } else {
+                    await db.rpc('decrement_downvote', { entry_id: id });
+                }
+                localStorage.removeItem(voteKey);
+            } else if (currentVote && currentVote !== requestedVote) {
+                // User switched sides (e.g. up to down)
+                if (requestedVote === 'up') {
+                    await db.rpc('decrement_downvote', { entry_id: id });
+                    await db.rpc('upvote_entry', { entry_id: id });
+                } else {
+                    await db.rpc('decrement_upvote', { entry_id: id });
+                    await db.rpc('downvote_entry', { entry_id: id });
+                }
+                localStorage.setItem(voteKey, requestedVote);
             } else {
-                localStorage.setItem(votedKey, "true");
-                fetchEntries();
+                // Fresh vote
+                if (requestedVote === 'up') {
+                    await db.rpc('upvote_entry', { entry_id: id });
+                } else {
+                    await db.rpc('downvote_entry', { entry_id: id });
+                }
+                localStorage.setItem(voteKey, requestedVote);
             }
+
+            fetchEntries();
         }
 
         function escapeHTML(str) {
