@@ -45,14 +45,23 @@
 
         /* Old-school Sierra / Arcade Pixel Font Title */
         h1.retro-title {
-            font-family: 'Press Start 2P', 'Courier New', monospace !important;
-            font-size: 1.15rem;
+            font-family: 'Press Start 2P', monospace !important;
+            font-size: 1.25rem !important;
             text-align: center;
             line-height: 1.7;
+            margin-bottom: 8px;
+            color: #ffffff !important;
+            text-shadow: 3px 3px 0px var(--accent-red) !important;
+            text-transform: uppercase;
+        }
+
+        .catchline {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
             margin-bottom: 24px;
-            color: #ffffff;
-            text-shadow: 2px 2px 0px var(--accent-red);
-            letter-spacing: -0.05em;
+            line-height: 1.4;
         }
 
         .warning-banner {
@@ -192,6 +201,8 @@
 
     <div class="container">
         <h1 class="retro-title">List of things that suck</h1>
+        <div class="catchline">Where you can anonymously tell the world what sucks!</div>
+        
         <div class="warning-banner">
             No racial, derogatory, or hate speech allowed. Our database will block these inputs; if they are bypassed, your IP will be banned.
         </div>
@@ -210,7 +221,7 @@
 
     <script>
         const SUPABASE_URL = "https://yynfqzjdhjimxsmvgbqx.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_ep2923c5jTokXu1EypeJ4A__Bhm0tWe"; 
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5bmZxempkaGppbXhzbXZnYnF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTMwNzYsImV4cCI6MjExMjkyOTA3Nn0.FG5GHQZf_-qH7RTv6D5_lhtBqLXzoIc8w_Y1ZddIFdA"; 
 
         let db = null;
         try {
