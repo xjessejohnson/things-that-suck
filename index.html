@@ -46,6 +46,7 @@
             flex: 1;
         }
 
+        /* Old-school Sierra / Arcade Pixel Font Title */
         h1.retro-title {
             font-family: 'Press Start 2P', monospace !important;
             font-size: 1.25rem !important;
@@ -59,7 +60,7 @@
 
         .catchline {
             text-align: center;
-            color: #cccccc;
+            color: #ffffff;
             font-size: 1.05rem;
             font-weight: 600;
             margin-bottom: 20px;
@@ -181,7 +182,6 @@
             background-color: var(--btn-hover);
         }
 
-        /* Active highlight when clicked */
         .vote-btn.active-up {
             border-color: var(--accent-green);
             color: var(--accent-green);
@@ -457,7 +457,7 @@
             }
         }
 
-        // Smart Reddit-style voting handler
+        // Real-time optimistic vote updater
         async function handleVote(id, requestedVote) {
             const voteKey = `vote_state_${id}`;
             const currentVote = localStorage.getItem(voteKey);
