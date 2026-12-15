@@ -13,139 +13,153 @@
     <style>
         :root {
             --bg-color: #000000;
-            --card-bg: #0c0c0c;
-            --border-color: #333333;
+            --card-bg: #0d0d0d;
+            --border-color: #1a1a1a;
+            --border-focus: #333333;
             --text-primary: #ffffff;
             --text-secondary: #888888;
             --accent-red: #ff3333;
             --accent-green: #00ff66;
-            --btn-hover: #222222;
+            --btn-hover: #161616;
+            --touch-target: 44px; /* Optimal iOS/Android tap targets */
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent; /* Smooth mobile tap */
         }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-primary);
-            padding: 20px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
             width: 100%;
-            max-width: 600px;
-            margin-top: 20px;
+            max-width: 500px; /* Snug, clean container width for mobile */
+            margin-top: 10px;
             flex: 1;
         }
 
         /* Old-school Sierra / Arcade Pixel Font Title */
         h1.retro-title {
             font-family: 'Press Start 2P', monospace !important;
-            font-size: 1.25rem !important;
+            font-size: 1.15rem !important;
             text-align: center;
-            line-height: 1.7;
-            margin-bottom: 12px;
+            line-height: 1.6;
+            margin-bottom: 8px;
             color: #ffffff !important;
-            text-shadow: 3px 3px 0px var(--accent-red) !important;
+            text-shadow: 2px 2px 0px var(--accent-red) !important;
             text-transform: uppercase;
         }
 
         .catchline {
             text-align: center;
-            color: #ffffff;
-            font-size: 1.05rem;
-            font-weight: 600;
+            color: #aaaaaa;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        .warning-banner {
+            background-color: rgba(255, 51, 51, 0.03);
+            border: 1px dashed var(--accent-red);
+            color: var(--accent-red);
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
             margin-bottom: 20px;
             line-height: 1.4;
         }
 
-        .warning-banner {
-            background-color: rgba(255, 51, 51, 0.05);
-            border: 2px solid var(--accent-red);
-            color: var(--accent-red);
-            font-size: 0.8rem;
-            text-align: center;
-            padding: 12px;
-            border-radius: 4px;
-            margin-bottom: 25px;
-            line-height: 1.5;
-        }
-
         .input-section {
             background-color: var(--card-bg);
-            border: 2px solid var(--border-color);
-            padding: 16px;
-            border-radius: 4px;
-            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
         }
 
         .input-container {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         input[type="text"] {
             flex-grow: 1;
             background-color: #000000;
-            border: 2px solid var(--border-color);
+            border: 1px solid var(--border-color);
             color: var(--text-primary);
             padding: 12px 14px;
-            border-radius: 4px;
+            border-radius: 8px;
             font-size: 1rem;
             outline: none;
+            height: var(--touch-target);
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         input[type="text"]:focus {
-            border-color: #666666;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 8px rgba(255, 51, 51, 0.15);
         }
 
         button.submit-btn {
             background-color: var(--text-primary);
             color: var(--bg-color);
             border: none;
-            padding: 12px 20px;
-            border-radius: 4px;
+            padding: 0 20px;
+            border-radius: 8px;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             cursor: pointer;
             text-transform: uppercase;
+            height: var(--touch-target);
+            transition: transform 0.1s, opacity 0.2s;
         }
 
-        button.submit-btn:hover {
-            background-color: #dddddd;
+        button.submit-btn:active {
+            transform: scale(0.97);
         }
 
         button.submit-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
         }
 
+        /* Modernized List Cards */
         .entry-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px;
+            padding: 14px 16px;
             background-color: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 4px;
-            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s;
         }
 
         .entry-content {
             display: flex;
-            gap: 12px;
-            font-size: 1.05rem;
+            gap: 10px;
+            font-size: 0.98rem;
             align-items: flex-start;
-            padding-right: 15px;
+            padding-right: 8px;
         }
 
         .entry-number {
@@ -156,53 +170,58 @@
         .entry-text {
             color: var(--text-primary);
             word-break: break-word;
+            line-height: 1.4;
         }
 
         .vote-container {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
+        /* Pill Style Touch Buttons */
         .vote-btn {
-            background: none;
-            border: 2px solid var(--border-color);
+            background-color: #000000;
+            border: 1px solid var(--border-color);
             color: var(--text-secondary);
-            padding: 6px 10px;
-            border-radius: 4px;
+            height: 36px;
+            padding: 0 10px;
+            border-radius: 8px;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 4px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 600;
             transition: all 0.2s;
         }
 
         .vote-btn:hover {
             background-color: var(--btn-hover);
+            color: var(--text-primary);
         }
 
         .vote-btn.active-up {
             border-color: var(--accent-green);
             color: var(--accent-green);
-            background-color: rgba(0, 255, 102, 0.1);
+            background-color: rgba(0, 255, 102, 0.08);
         }
 
         .vote-btn.active-down {
             border-color: var(--accent-red);
             color: var(--accent-red);
-            background-color: rgba(255, 51, 51, 0.1);
+            background-color: rgba(255, 51, 51, 0.08);
         }
 
         footer {
             width: 100%;
-            max-width: 600px;
+            max-width: 500px;
             text-align: center;
-            padding: 30px 0 15px 0;
-            margin-top: 40px;
-            border-top: 1px solid #1a1a1a;
+            padding: 24px 0;
+            margin-top: 30px;
+            border-top: 1px solid #111111;
             color: var(--text-secondary);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
         }
 
         footer a {
@@ -215,6 +234,7 @@
             color: var(--accent-red);
         }
 
+        /* Modern Bottom Sheet Legal Dialog for Mobile */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -222,34 +242,35 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
+            background-color: rgba(0, 0, 0, 0.9);
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 16px;
             z-index: 1000;
         }
 
         .modal-box {
             background-color: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 6px;
-            max-width: 480px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            max-width: 420px;
             width: 100%;
             padding: 24px;
             color: var(--text-primary);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
         }
 
         .modal-title {
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1rem;
             margin-bottom: 12px;
             color: var(--accent-red);
             text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         .modal-text {
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             color: #cccccc;
             line-height: 1.6;
             margin-bottom: 20px;
@@ -259,12 +280,13 @@
             background-color: var(--text-primary);
             color: var(--bg-color);
             border: none;
-            padding: 10px 18px;
-            border-radius: 4px;
+            padding: 12px 18px;
+            border-radius: 8px;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
             text-transform: uppercase;
+            font-size: 0.85rem;
         }
 
         .modal-close-btn:hover {
@@ -329,6 +351,7 @@
         }
 
         const COOLDOWN_TIME = 60 * 1000; // 60s cooldown
+        let compiledBannedWordsRegex = null;
 
         document.getElementById("submit-btn").addEventListener("click", submitEntry);
         document.getElementById("suck-input").addEventListener("keydown", function(e) {
@@ -352,7 +375,44 @@
             }
         });
 
-        document.addEventListener("DOMContentLoaded", fetchEntries);
+        document.addEventListener("DOMContentLoaded", async () => {
+            await loadBannedWords();
+            fetchEntries();
+        });
+
+        async function loadBannedWords() {
+            try {
+                const response = await fetch('banned-words.txt?t=' + Date.now());
+                if (!response.ok) {
+                    useFailsafeRegex();
+                    return;
+                }
+                const rawText = await response.text();
+                
+                const wordsArray = rawText.split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line.length > 0 && !line.startsWith('#'))
+                    .flatMap(line => line.split(','))
+                    .flatMap(item => item.trim().split(/\s+/))
+                    .map(word => word.trim().replace(/[^a-zA-Z0-9_*]/g, ''))
+                    .filter(word => word.length > 0);
+
+                if (wordsArray.length === 0) {
+                    useFailsafeRegex();
+                    return;
+                }
+
+                const escapedWords = wordsArray.map(w => w.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'));
+                compiledBannedWordsRegex = new RegExp('\\b(' + escapedWords.join('|') + ')\\b', 'i');
+            } catch (err) {
+                console.error("Failed to load banned-words.txt, using fallback:", err);
+                useFailsafeRegex();
+            }
+        }
+
+        function useFailsafeRegex() {
+            compiledBannedWordsRegex = /\b(nigger|niggers|nigga|niggas|faggot|faggots|fag|fags|bitch|bitches|cunt|cunts|retard|retards|retarded|kike)\b/i;
+        }
 
         async function fetchEntries() {
             const listContainer = document.getElementById("entries-list");
@@ -407,19 +467,31 @@
 
             if (!rawInput) return;
 
+            // 1. Check against banned-words.txt
+            if (!compiledBannedWordsRegex) {
+                await loadBannedWords();
+            }
+            if (compiledBannedWordsRegex && compiledBannedWordsRegex.test(rawInput)) {
+                alert("Inappropriate word detected. Try again.");
+                inputField.value = "";
+                return;
+            }
+
             if (!db) {
                 alert("Database offline. Please reload.");
                 return;
             }
 
-            const lastSubmit = localStorage.getItem("last_submit_timestamp");
+            // 2. Progressive Cooldown Check (First 3 free, then 30s, 60s, 90s...)
             const now = Date.now();
-            if (lastSubmit && (now - lastSubmit < COOLDOWN_TIME)) {
-                const secondsLeft = Math.ceil((COOLDOWN_TIME - (now - lastSubmit)) / 1000);
-                alert(`Please wait ${secondsLeft} seconds before submitting again.`);
+            const nextAllowedTime = parseInt(localStorage.getItem("next_allowed_submit_time") || "0", 10);
+            if (now < nextAllowedTime) {
+                const secondsLeft = Math.ceil((nextAllowedTime - now) / 1000);
+                alert(`Please wait ${secondsLeft} seconds before submitting another entry.`);
                 return;
             }
 
+            // 3. Duplicate Check
             const lowerInput = rawInput.toLowerCase();
             const existingTexts = Array.from(document.querySelectorAll('.entry-text')).map(el => el.innerText.trim().toLowerCase());
             if (existingTexts.includes(lowerInput)) {
@@ -447,9 +519,17 @@
                     return;
                 }
 
+                // Increment submission counter and calculate next wait timer
+                let submitCount = parseInt(localStorage.getItem("user_submit_count") || "0", 10) + 1;
+                localStorage.setItem("user_submit_count", submitCount.toString());
+
+                if (submitCount >= 3) {
+                    const cooldownSeconds = (submitCount - 2) * 30;
+                    localStorage.setItem("next_allowed_submit_time", (Date.now() + cooldownSeconds * 1000).toString());
+                }
+
                 inputField.value = "";
                 submitBtn.disabled = false;
-                localStorage.setItem("last_submit_timestamp", Date.now());
                 fetchEntries();
             } catch (err) {
                 alert("Network error. Try again.");
@@ -457,13 +537,11 @@
             }
         }
 
-        // Real-time optimistic vote updater
         async function handleVote(id, requestedVote) {
             const voteKey = `vote_state_${id}`;
             const currentVote = localStorage.getItem(voteKey);
 
             if (currentVote === requestedVote) {
-                // User clicked their active vote again: cancel it
                 if (requestedVote === 'up') {
                     await db.rpc('decrement_upvote', { entry_id: id });
                 } else {
@@ -471,7 +549,6 @@
                 }
                 localStorage.removeItem(voteKey);
             } else if (currentVote && currentVote !== requestedVote) {
-                // User switched sides (e.g. up to down)
                 if (requestedVote === 'up') {
                     await db.rpc('decrement_downvote', { entry_id: id });
                     await db.rpc('upvote_entry', { entry_id: id });
@@ -481,7 +558,6 @@
                 }
                 localStorage.setItem(voteKey, requestedVote);
             } else {
-                // Fresh vote
                 if (requestedVote === 'up') {
                     await db.rpc('upvote_entry', { entry_id: id });
                 } else {
