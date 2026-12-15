@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>List of things that suck</title>
+    <!-- Supabase Client Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
@@ -107,6 +108,11 @@
             opacity: 0.9;
         }
 
+        button.submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         .list-header {
             font-size: 1.2rem;
             font-weight: 700;
@@ -125,7 +131,6 @@
             border: 1px solid var(--border-color);
             border-radius: 10px;
             margin-bottom: 12px;
-            transition: transform 0.15s;
         }
 
         .entry-content {
@@ -178,14 +183,6 @@
         .downvote-btn:hover {
             border-color: var(--accent-red);
         }
-
-        /* Cooldown Timer Alert */
-        .cooldown-message {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            margin-top: 8px;
-            display: none;
-        }
     </style>
 </head>
 <body>
@@ -202,69 +199,84 @@
                 <input type="text" id="suck-input" maxlength="150" placeholder="e.g., Stubbing your toe on a table leg..." autocomplete="off">
                 <button class="submit-btn" id="submit-btn" onclick="submitEntry()">Submit</button>
             </div>
-            <div class="cooldown-message" id="cooldown-text">You must wait before submitting again.</div>
         </div>
 
         <div class="list-header">The Master List</div>
         <div id="entries-list">
-            <!-- Entries will load here dynamically -->
+            <div style="color: var(--text-secondary); text-align: center; margin-top: 20px;">Loading list...</div>
         </div>
     </div>
 
     <script>
-        // Supabase Connection Configuration
+        // Supabase Credentials
         const SUPABASE_URL = "https://yynfqzjdhjimxsmvgbqx.supabase.co";
-        const SUPABASE_ANON_KEY = "sb_publishable_yynfqzjdhjimxsmvgbqx"; 
-        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // REPLACE THIS with the key you copy from Supabase Settings -> API Keys:
+        const SUPABASE_ANON_KEY = "PASTE_YOUR_COPIED_KEY_HERE"; 
 
-        const COOLDOWN_TIME = 60 * 1000; // 1 minute cooldown
+        // Initialize Supabase using window.supabase to avoid variable name conflict
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // Load the list immediately on page load
+        const COOLDOWN_TIME = 60 * 1000; // 60-second cooldown
+
+        // Listen for Enter key on the input box
+        document.getElementById("suck-input").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                submitEntry();
+            }
+        });
+
+        // Load the entries on page load
         document.addEventListener("DOMContentLoaded", fetchEntries);
 
         async function fetchEntries() {
-            const { data, error } = await supabase
-                .from('entries')
-                .select('*')
-                .order('created_at', { ascending: false });
-
-            if (error) {
-                console.error("Error loading entries:", error);
-                return;
-            }
-
             const listContainer = document.getElementById("entries-list");
-            listContainer.innerHTML = "";
 
-            if (data.length === 0) {
-                listContainer.innerHTML = `<div style="color: var(--text-secondary); text-align: center; margin-top: 20px;">The list is empty. Be the first to add something that sucks!</div>`;
-                updateNextNumber(1);
-                return;
+            try {
+                const { data, error } = await db
+                    .from('entries')
+                    .select('*')
+                    .order('id', { ascending: true });
+
+                if (error) {
+                    console.error("Supabase error:", error);
+                    listContainer.innerHTML = `<div style="color: var(--accent-red); text-align: center; margin-top: 20px;">Unable to load entries. Check your API key.</div>`;
+                    return;
+                }
+
+                listContainer.innerHTML = "";
+
+                if (!data || data.length === 0) {
+                    listContainer.innerHTML = `<div style="color: var(--text-secondary); text-align: center; margin-top: 20px;">The list is empty. Be the first to add something that sucks!</div>`;
+                    updateNextNumber(1);
+                    return;
+                }
+
+                updateNextNumber(data.length + 1);
+
+                data.forEach((entry, index) => {
+                    const itemNumber = index + 1;
+                    const entryHtml = `
+                        <div class="entry-item">
+                            <div class="entry-content">
+                                <span class="entry-number">${itemNumber}.</span>
+                                <span class="entry-text">${escapeHTML(entry.content)}</span>
+                            </div>
+                            <div class="vote-container">
+                                <button class="vote-btn upvote-btn" onclick="vote(${entry.id}, 'up')">
+                                    ▲ <span>${entry.upvotes || 0}</span>
+                                </button>
+                                <button class="vote-btn downvote-btn" onclick="vote(${entry.id}, 'down')">
+                                    ▼ <span>${entry.downvotes || 0}</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    listContainer.insertAdjacentHTML('beforeend', entryHtml);
+                });
+            } catch (err) {
+                console.error("Unexpected fetch error:", err);
             }
-
-            const totalCount = data.length;
-            updateNextNumber(totalCount + 1);
-
-            data.forEach((entry, index) => {
-                const itemNumber = totalCount - index;
-                const entryHtml = `
-                    <div class="entry-item">
-                        <div class="entry-content">
-                            <span class="entry-number">${itemNumber}.</span>
-                            <span class="entry-text">${escapeHTML(entry.content)}</span>
-                        </div>
-                        <div class="vote-container">
-                            <button class="vote-btn upvote-btn" onclick="vote(${entry.id}, 'up')">
-                                ▲ <span>${entry.upvotes}</span>
-                            </button>
-                            <button class="vote-btn downvote-btn" onclick="vote(${entry.id}, 'down')">
-                                ▼ <span>${entry.downvotes}</span>
-                            </button>
-                        </div>
-                    </div>
-                `;
-                listContainer.insertAdjacentHTML('beforeend', entryHtml);
-            });
         }
 
         function updateNextNumber(num) {
@@ -282,11 +294,11 @@
             const now = Date.now();
             if (lastSubmit && (now - lastSubmit < COOLDOWN_TIME)) {
                 const secondsLeft = Math.ceil((COOLDOWN_TIME - (now - lastSubmit)) / 1000);
-                alert(`Slow down! Please wait ${secondsLeft} seconds before submitting again.`);
+                alert(`Please wait ${secondsLeft} seconds before submitting again.`);
                 return;
             }
 
-            // 1. Check for Duplicate Locally
+            // Local duplicate check
             const lowerInput = rawInput.toLowerCase();
             const existingTexts = Array.from(document.querySelectorAll('.entry-text')).map(el => el.innerText.trim().toLowerCase());
             if (existingTexts.includes(lowerInput)) {
@@ -295,12 +307,10 @@
                 return;
             }
 
-            // Disable submit button during call
             const submitBtn = document.getElementById("submit-btn");
             submitBtn.disabled = true;
 
-            // 2. Submit to Supabase
-            const { data, error } = await supabase
+            const { data, error } = await db
                 .from('entries')
                 .insert([{ content: rawInput }]);
 
@@ -308,7 +318,7 @@
                 if (error.code === '23505') { 
                     alert("That is already on the List!");
                 } else {
-                    alert("Submission failed. Your entry may contain blocked characters or violates guidelines.");
+                    alert("Submission failed: " + error.message);
                     console.error(error);
                 }
                 inputField.value = "";
@@ -316,7 +326,6 @@
                 return;
             }
 
-            // Clean up and reset
             inputField.value = "";
             submitBtn.disabled = false;
             localStorage.setItem("last_submit_timestamp", Date.now());
@@ -332,10 +341,11 @@
                 return;
             }
 
-            const { error } = await supabase.rpc(functionName, { entry_id: id });
+            const { error } = await db.rpc(functionName, { entry_id: id });
 
             if (error) {
                 console.error("Voting error:", error);
+                alert("Unable to register vote: " + error.message);
             } else {
                 localStorage.setItem(votedKey, "true");
                 fetchEntries();
