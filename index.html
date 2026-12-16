@@ -24,9 +24,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
 <head>
     <!-- =======================================================================
          SECTION 1: SEO, WEB CRAWLER & SOCIAL SHARING META TAGS
-         Beginner Note: These tags invisible to regular visitors tell Google,
-         Bing, and social media apps (iMessage, Reddit, X) what your site is
-         about so you rank higher in search results.
          ======================================================================= -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
@@ -39,7 +36,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#000000">
 
-    <!-- Open Graph / Social Media Preview Tags (Makes links look great when texted/shared) -->
+    <!-- Open Graph / Social Media Preview Tags -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="List of Things That Suck">
     <meta property="og:description" content="Where you can anonymously tell the world what sucks! Add to the list and vote on entries.">
@@ -48,209 +45,305 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
     <meta name="twitter:description" content="Where you can anonymously tell the world what sucks!">
 
     <!-- =======================================================================
-         SECTION 2: EXTERNAL FONTS & DATABASE LIBRARY
-         Beginner Note: 'preconnect' speeds up font loading. 'defer' on the
-         Supabase script prevents the database library from slowing down the
-         initial visual load of your black background and title.
+         SECTION 2: EXTERNAL FONTS, DATABASE & TURNSTILE SCRIPTS
+         Beginner Note: Scripts are loaded asynchoronously with 'defer' so the
+         visual layout finishes drawing instantly without freezing up.
          ======================================================================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
-    <!-- Cloudflare Turnstile API Script -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 
     <!-- =======================================================================
-         SECTION 3: CSS STYLING (VISUAL DESIGN & MOBILE LAYOUT)
-         Beginner Note: Everything inside <style> controls colors, spacing,
-         font sizes, and how the site adapts to mobile phones vs. desktop screens.
+         SECTION 3: CSS STYLING (VISUAL DESIGN & RESPONSIVE LAYOUTS)
          ======================================================================= -->
     <style>
+        /* Color Palette Variables */
         :root {
             --bg-color: #000000;
             --card-bg: #0c0c0c;
-            --border-color: #333333;
+            --border-color: #222222;
+            --border-focus: #444444;
             --text-primary: #ffffff;
             --text-secondary: #888888;
             --accent-red: #ff3333;
             --accent-green: #00ff66;
-            --btn-hover: #222222;
+            --btn-hover: #181818;
+            --touch-target: 46px;
         }
 
+        /* Reset browser defaults */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-primary);
-            padding: 20px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
+        /* Main Content Wrapper */
+        main.container {
             width: 100%;
-            max-width: 600px;
-            margin-top: 20px;
+            max-width: 560px;
+            margin-top: 10px;
             flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Old-school Sierra / Arcade Pixel Font Title */
         h1.retro-title {
             font-family: 'Press Start 2P', monospace !important;
-            font-size: 1.25rem !important;
+            font-size: clamp(1rem, 4.5vw, 1.3rem) !important;
             text-align: center;
-            line-height: 1.7;
+            line-height: 1.6;
             margin-bottom: 12px;
             color: #ffffff !important;
-            text-shadow: 3px 3px 0px var(--accent-red) !important;
+            text-shadow: 2px 2px 0px var(--accent-red) !important;
             text-transform: uppercase;
         }
 
+        /* Subtitle Catchline */
         .catchline {
             text-align: center;
-            color: #ffffff;
-            font-size: 1.05rem;
-            font-weight: 600;
-            margin-bottom: 20px;
+            color: #d4d4d4;
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 16px;
             line-height: 1.4;
+            padding: 0 8px;
         }
 
+        /* Red Warning Box */
         .warning-banner {
-            background-color: rgba(255, 51, 51, 0.05);
-            border: 2px solid var(--accent-red);
+            background-color: rgba(255, 51, 51, 0.04);
+            border: 1px dashed rgba(255, 51, 51, 0.6);
             color: var(--accent-red);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             text-align: center;
             padding: 12px;
-            border-radius: 4px;
-            margin-bottom: 25px;
-            line-height: 1.5;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            line-height: 1.45;
         }
 
+        /* Top Input Container Wrapper */
         .input-section {
             background-color: var(--card-bg);
-            border: 2px solid var(--border-color);
+            border: 1px solid var(--border-color);
             padding: 16px;
-            border-radius: 4px;
-            margin-bottom: 25px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
+        /* Adaptive Row: Wraps to columns gracefully on small screens */
         .input-container {
             display: flex;
-            flex-direction: column;
+            align-items: center;
             gap: 12px;
         }
 
+        @media (max-width: 480px) {
+            .input-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
         input[type="text"] {
-            width: 100%;
+            flex-grow: 1;
+            min-width: 0;
             background-color: #000000;
-            border: 2px solid var(--border-color);
+            border: 1px solid var(--border-color);
             color: var(--text-primary);
-            padding: 12px 14px;
-            border-radius: 4px;
-            font-size: 1rem;
+            padding: 0 14px;
+            border-radius: 8px;
+            font-size: 16px;
             outline: none;
+            height: var(--touch-target);
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         input[type="text"]:focus {
-            border-color: #666666;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.15);
         }
 
-        /* Side-by-side action area for Submit and CAPTCHA */
-        .action-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap; /* Wraps cleanly on extremely narrow screens */
-        }
-
+        /* ===================================================================
+           PREMIUM GLASSMORPHIC SUBMIT BUTTON (WITH RETRO PIXEL FONT)
+           =================================================================== */
         button.submit-btn {
-            background-color: var(--text-primary);
-            color: var(--bg-color);
-            border: none;
-            padding: 12px 24px;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 0.95rem;
+            font-family: 'Press Start 2P', monospace !important;
+            font-size: 0.75rem !important;
+            letter-spacing: 0.05em;
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1.5px solid var(--accent-red) !important;
+            padding: 0 20px;
+            border-radius: 8px;
             cursor: pointer;
             text-transform: uppercase;
-            height: 38px;
+            height: var(--touch-target);
+            flex-shrink: 0;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 4px 15px rgba(255, 51, 51, 0.1);
+            transition: all 0.2s ease-in-out;
         }
 
-        button.submit-btn:hover {
-            background-color: #dddddd;
+        button.submit-btn:hover:not(:disabled) {
+            background: rgba(255, 51, 51, 0.1) !important;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.35);
+            transform: translateY(-1px);
+        }
+
+        button.submit-btn:active:not(:disabled) {
+            transform: scale(0.97);
         }
 
         button.submit-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.35;
+            border-color: #444444 !important;
+            box-shadow: none;
             cursor: not-allowed;
         }
 
-        .turnstile-container {
-            display: flex;
-            align-items: center;
-            height: 38px;
+        /* Invisible Turnstile Mount */
+        .turnstile-hidden {
+            display: none;
         }
 
+        /* ===================================================================
+           SCROLLABLE RED-OUTLINED LIST BOX
+           =================================================================== */
+        #entries-list {
+            background-color: #000000;
+            border: 2px solid var(--accent-red);
+            border-radius: 14px;
+            padding: 14px;
+            max-height: 48vh;
+            overflow-y: auto;
+            box-shadow: 0 0 18px rgba(255, 51, 51, 0.12);
+            display: none;
+        }
+
+        #entries-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        #entries-list::-webkit-scrollbar-track {
+            background: #080808;
+            border-radius: 8px;
+        }
+        #entries-list::-webkit-scrollbar-thumb {
+            background: #441111;
+            border-radius: 8px;
+        }
+        #entries-list::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-red);
+        }
+
+        /* ===================================================================
+           DYNAMIC LIST ENTRIES & NEON-GLOW EFFECTS
+           =================================================================== */
         .entry-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px;
+            padding: 12px 14px;
             background-color: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 4px;
-            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            gap: 12px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .entry-item:last-child {
+            margin-bottom: 0;
         }
 
         .entry-content {
             display: flex;
-            gap: 12px;
-            font-size: 1.05rem;
+            gap: 10px;
+            font-size: 0.96rem;
             align-items: flex-start;
-            padding-right: 15px;
+            flex: 1;
+            min-width: 0;
         }
 
         .entry-number {
             color: var(--text-secondary);
             font-weight: 700;
+            flex-shrink: 0;
+            transition: color 0.25s ease;
         }
 
         .entry-text {
             color: var(--text-primary);
             word-break: break-word;
+            line-height: 1.4;
+            transition: text-shadow 0.25s ease, color 0.25s ease;
         }
 
+        /* Neon Glow Effect on Hover/Scroll Active Focus */
+        .entry-item:hover, .entry-item.scroll-focus {
+            border-color: rgba(255, 51, 51, 0.4);
+            box-shadow: 0 0 12px rgba(255, 51, 51, 0.15);
+            transform: translateX(2px);
+        }
+
+        .entry-item:hover .entry-text, .entry-item.scroll-focus .entry-text {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 51, 51, 0.6);
+        }
+
+        .entry-item:hover .entry-number, .entry-item.scroll-focus .entry-number {
+            color: var(--accent-red);
+        }
+
+        /* Voting Controls */
         .vote-container {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
         .vote-btn {
-            background: none;
-            border: 2px solid var(--border-color);
+            background-color: #000000;
+            border: 1px solid var(--border-color);
             color: var(--text-secondary);
-            padding: 6px 10px;
-            border-radius: 4px;
+            min-height: 36px;
+            padding: 0 10px;
+            border-radius: 8px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 4px;
-            font-size: 0.85rem;
+            gap: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
         }
 
         .vote-btn:hover {
             background-color: var(--btn-hover);
             color: var(--text-primary);
+        }
+
+        .vote-btn:active {
+            transform: scale(0.94);
         }
 
         .vote-btn.active-up {
@@ -265,15 +358,17 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             background-color: rgba(255, 51, 51, 0.1);
         }
 
+        /* Footer & Links */
         footer {
             width: 100%;
-            max-width: 600px;
+            max-width: 560px;
             text-align: center;
-            padding: 30px 0 15px 0;
-            margin-top: 40px;
-            border-top: 1px solid #1a1a1a;
+            padding: 20px 0 12px 0;
+            margin-top: 20px;
+            border-top: 1px solid #141414;
             color: var(--text-secondary);
-            font-size: 0.8rem;
+            font-size: 0.76rem;
+            line-height: 1.7;
         }
 
         footer a {
@@ -286,6 +381,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             color: var(--accent-red);
         }
 
+        /* Pop-Up Modals */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -293,107 +389,193 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
+            background-color: rgba(0, 0, 0, 0.88);
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 16px;
             z-index: 1000;
         }
 
         .modal-box {
             background-color: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 6px;
-            max-width: 480px;
+            border: 1px solid var(--border-focus);
+            border-radius: 14px;
+            max-width: 500px;
             width: 100%;
-            padding: 24px;
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            padding: 22px;
             color: var(--text-primary);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
         }
 
         .modal-title {
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 0.98rem;
             margin-bottom: 12px;
             color: var(--accent-red);
             text-transform: uppercase;
+            flex-shrink: 0;
         }
 
         .modal-text {
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             color: #cccccc;
             line-height: 1.6;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .modal-text h4 {
+            color: #ffffff;
+            margin: 14px 0 6px 0;
+            font-size: 0.86rem;
+        }
+
+        .modal-text p {
+            margin-bottom: 10px;
+        }
+
+        .modal-text ul {
+            margin: 6px 0 12px 18px;
+        }
+
+        .modal-text a {
+            color: var(--accent-red);
+            text-decoration: underline;
         }
 
         .modal-close-btn {
             background-color: var(--text-primary);
             color: var(--bg-color);
             border: none;
-            padding: 10px 18px;
-            border-radius: 4px;
+            padding: 12px 18px;
+            border-radius: 8px;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
             text-transform: uppercase;
-        }
-
-        .modal-close-btn:hover {
-            background-color: #dddddd;
+            font-size: 0.85rem;
+            flex-shrink: 0;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1 class="retro-title">List of things that suck</h1>
-        <p class="catchline">Where you can anonymously tell the world what sucks!</p>
-        
-        <div class="warning-banner">
-            No racial, derogatory, or hate speech allowed. Our database will block these inputs; if they are bypassed, your IP will be banned.
-        </div>
-
-        <div class="input-section">
-            <div class="input-container">
-                <input type="text" id="suck-input" maxlength="150" placeholder="Example Input: My boss" autocomplete="off">
-                
-                <!-- Action Row holding Submit Button and Turnstile Side-By-Side -->
-                <div class="action-row">
-                    <button type="button" class="submit-btn" id="submit-btn">Submit</button>
-                    <div class="turnstile-container">
-                        <div id="turnstile-widget"></div>
-                    </div>
-                </div>
+    <main class="container">
+        <header>
+            <h1 class="retro-title">List of things that suck</h1>
+            <p class="catchline">Where you can anonymously tell the world what sucks!</p>
+            
+            <div class="warning-banner">
+                No racial, derogatory, or hate speech allowed. Our database will block these inputs; if they are bypassed, your IP will be banned.
             </div>
-        </div>
+        </header>
 
-        <div id="entries-list"></div>
-    </div>
+        <section class="input-section" aria-label="Submit a new entry">
+            <div class="input-container">
+                <input type="text" id="suck-input" maxlength="150" placeholder="Example Input: My boss" autocomplete="off" aria-label="Enter something that sucks">
+                <button type="button" class="submit-btn" id="submit-btn">Submit</button>
+            </div>
+            
+            <!-- Invisible Turnstile Widget Mount -->
+            <div class="turnstile-hidden">
+                <div id="turnstile-widget"></div>
+            </div>
+        </section>
+
+        <!-- Scrollable Red-Outlined Container -->
+        <section id="entries-list" aria-live="polite"></section>
+    </main>
 
     <footer>
-        &copy; 2026 - 2027 <a id="legal-link">Jesse Johnson</a>. All rights reserved.
+        <div>&copy; 2026 - 2027 <a id="legal-link" role="button" tabindex="0">Jesse Johnson</a>. All rights reserved.</div>
+        <div>Protected by Cloudflare Turnstile &bull; <a id="turnstile-privacy-link" role="button" tabindex="0">Turnstile Privacy Policy</a></div>
     </footer>
 
-    <!-- Legal Disclaimer Modal -->
-    <div class="modal-overlay" id="legal-modal">
+    <!-- MODAL 1: Jesse Johnson Legal Disclaimer -->
+    <div class="modal-overlay" id="legal-modal" role="dialog" aria-modal="true">
         <div class="modal-box">
-            <div class="modal-title">⚖️ Legal Disclaimer & Terms of Use</div>
+            <div class="modal-title">⚖️ Legal Disclaimer, Terms &amp; Privacy Policy</div>
             <div class="modal-text">
-                <p style="margin-bottom: 10px;">
-                    While this website is designed and copyrighted by <strong>Jesse Johnson</strong>, he assumes <strong>zero responsibility or liability</strong> for the entries submitted by anonymous guests.
-                </p>
-                <p style="margin-bottom: 10px;">
-                    This platform is provided strictly on an "AS-IS" basis for <strong>entertainment, satire, and parody purposes only</strong>. All entries represent the sole opinions of the anonymous users who post them and do not reflect the views of the creator.
+                <p>
+                    <strong>1. Limitation of Liability:</strong> While this website is designed and copyrighted by <strong>Jesse Johnson</strong>, he assumes <strong>zero responsibility or liability</strong> for the entries submitted by anonymous guests.
                 </p>
                 <p>
-                    In accordance with <strong>47 U.S.C. &sect; 230 (Section 230 of the Communications Decency Act)</strong>, the operator of this interactive computer service shall not be treated as the publisher or speaker of any information provided by third-party anonymous users.
+                    <strong>2. Entertainment &amp; Parody Only:</strong> This platform is provided strictly on an "AS-IS" basis for <strong>entertainment, satire, and parody purposes only</strong>. All entries represent the sole opinions of the anonymous users who post them and do not reflect the views of the creator.
+                </p>
+                <p>
+                    <strong>3. Section 230 Immunity:</strong> In accordance with <strong>47 U.S.C. &sect; 230 (Section 230 of the Communications Decency Act)</strong>, the operator of this interactive computer service shall not be treated as the publisher or speaker of any information provided by third-party anonymous users.
+                </p>
+                <p>
+                    <strong>4. Site Privacy Notice:</strong> This website does not require user accounts or collect personal names. Local browser storage is used strictly to remember vote states and enforce submission cooldowns. To protect against automated spam, this site utilizes Cloudflare Turnstile.
                 </p>
             </div>
-            <button type="button" class="modal-close-btn" id="close-modal-btn">I Understand & Close</button>
+            <button type="button" class="modal-close-btn" id="close-legal-btn">I Understand &amp; Close</button>
         </div>
     </div>
 
+    <!-- MODAL 2: Cloudflare Turnstile Privacy Addendum -->
+    <div class="modal-overlay" id="turnstile-modal" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-title">🛡️ Turnstile Privacy Addendum</div>
+            <div class="modal-text">
+                <p><em>Last updated June 18, 2025</em></p>
+                <ul>
+                    <li><a href="https://www.cloudflare.com/turnstile-privacy-policy/#1-introduction" target="_blank" rel="noopener">1. INTRODUCTION</a></li>
+                    <li><a href="https://www.cloudflare.com/turnstile-privacy-policy/#2-scope-of-this-addendum" target="_blank" rel="noopener">2. SCOPE OF THIS ADDENDUM</a></li>
+                    <li><a href="https://www.cloudflare.com/turnstile-privacy-policy/#3-information-we-collect" target="_blank" rel="noopener">3. INFORMATION WE COLLECT</a></li>
+                    <li><a href="https://www.cloudflare.com/turnstile-privacy-policy/#4-how-we-use-information-we-collect" target="_blank" rel="noopener">4. HOW WE USE INFORMATION WE COLLECT</a></li>
+                    <li><a href="https://www.cloudflare.com/turnstile-privacy-policy/#5-notice-to-eu-and-uk-residents" target="_blank" rel="noopener">5. NOTICE TO EU AND UK RESIDENTS</a></li>
+                    <li><a href="https://www.cloudflare.com/turnstile-privacy-policy/#6-cookies" target="_blank" rel="noopener">6. COOKIES</a></li>
+                    <li><a href="https://www.cloudflare.com/turnstile-privacy-policy/#contact-for-privacy-concerns" target="_blank" rel="noopener">CONTACT FOR PRIVACY CONCERNS</a></li>
+                </ul>
+
+                <h4>1. INTRODUCTION</h4>
+                <p>Turnstile, developed by Cloudflare, Inc. (Cloudflare), is a pro-privacy website security tool that processes minimal Signals (as defined below) solely to protect web properties against malicious activity by distinguishing human users from bots and blocking bot traffic.</p>
+                <p>Cloudflare does not control whether a website chooses to use Turnstile; instead, we make Turnstile available to any website that is looking for a way to detect and block bot traffic.</p>
+
+                <h4>2. SCOPE OF THIS ADDENDUM</h4>
+                <p>This Turnstile Addendum is supplemental to Cloudflare's main <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Privacy Policy</a>. It provides additional information specific to your use and interaction with Turnstile. This Addendum also applies to the personal data processed using Cloudflare’s Challenge Platform, and any reference to “Turnstile” in this addendum applies equally to the Challenge Platform.</p>
+                <p>The Cloudflare Privacy Policy continues to apply to your use and interaction with Turnstile, except where this Turnstile Addendum provides more specific information. In those cases, the more specific information will apply instead.</p>
+
+                <h4>3. INFORMATION WE COLLECT</h4>
+                <p>Cloudflare Turnstile processes a variety of client-side signals (“Signals”) such as client IP address, TLS Fingerprint, User-Agent Header and Sitekey and associated origin. Cloudflare does not have the ability to directly identify any individuals from any of the Signals Turnstile collects, including IP addresses.</p>
+
+                <h4>4. HOW WE USE INFORMATION WE COLLECT</h4>
+                <p>(i) Bot detection and blocking</p>
+                <p>Turnstile is a tool to protect web properties by distinguishing human users from bots and blocking any detected bot traffic that could otherwise harm the safety and security of that property.</p>
+                <p>It does so by evaluating the Signals listed above specific to both the website visitor and the website visited. The purpose of collecting these Signals is not to identify, profile or target any individuals but solely to detect and block bots. The Signals collected by Turnstile are strictly necessary for this purpose (i.e. detecting and blocking bots to enable visitors to enjoy a safe and secure experience when visiting websites that have implemented Turnstile).</p>
+                <p>Cloudflare is a data processor of Signals that we process to provide the Turnstile service to our customers, that is, securing our customers’ websites. This means that we process Signals for this purpose on behalf of, and pursuant to instructions issued by, our website operator customers (who are the data controllers of any data processed for this purpose). If you have questions, or wish to exercise any data protection rights, regarding Cloudflare’s processing of Turnstile data to provide our service, please contact the relevant website operator.</p>
+                <p>(ii) Improving Turnstile’s bot detection capabilities</p>
+                <p>Cloudflare also processes the Signals described in this Privacy Notice to improve Turnstile. This is necessary to refine and improve our bot detection algorithms in order to respond to evolving bot threats, and to maintain the security of the web properties that website visitors choose to visit.</p>
+                <p>Cloudflare is a data controller of Signals that we process to improve Turnstile’s bot detection capabilities. This Turnstile Privacy Notice (in conjunction with Cloudflare's main <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Privacy Policy</a>) governs our processing of Signals for this purpose.</p>
+
+                <h4>5. NOTICE TO EU AND UK RESIDENTS</h4>
+                <p>To the extent that the data described in the Turnstile Privacy Notice qualifies as personal data, then:</p>
+                <ul>
+                    <li>When processing this personal data as a processor to protect our customers' websites, our customers, as controllers, determine the lawful basis of this processing, and we process this data under their instruction and on their behalf; and</li>
+                    <li>When processing this personal data as a controller, we rely on our legitimate interests in improving the effectiveness of Turnstile's bot detection capabilities to process this Turnstile data.</li>
+                </ul>
+
+                <h4>6. COOKIES</h4>
+                <p>The Signals collected by Turnstile are strictly necessary for the purpose of detecting and blocking bots to enable visitors to enjoy a safe and secure experience when visiting websites that have implemented Turnstile.</p>
+                <p>For more information about the cookies used by Cloudflare, please check our <a href="https://www.cloudflare.com/en-gb/cookie-policy/" target="_blank" rel="noopener">Cookie Policy</a> and our <a href="https://developers.cloudflare.com/turnstile/" target="_blank" rel="noopener">Turnstile Developer Docs</a>.</p>
+
+                <h4>CONTACT FOR PRIVACY CONCERNS</h4>
+                <p>If you have questions or concerns about this Turnstile Privacy Notice or your personal data processed through Turnstile, please contact Cloudflare’s Data Protection Officer at <a href="mailto:dpo@cloudflare.com">dpo@cloudflare.com</a>.</p>
+            </div>
+            <button type="button" class="modal-close-btn" id="close-turnstile-btn">Close Privacy Notice</button>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         SECTION 5: JAVASCRIPT APPLICATION LOGIC
+         ======================================================================= -->
     <script>
+        // --- 5A. DATABASE & TURNSTILE CREDENTIALS ---
         const SUPABASE_URL = "https://yynfqzjdhjimxsmvgbqx.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5bmZxempkaGppbXhzbXZnYnF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTMwNzYsImV4cCI6MjExMjkyOTA3Nn0.FG5GHQZf_-qH7RTv6D5_lhtBqLXzoIc8w_Y1ZddIFdA"; 
         const TURNSTILE_SITE_KEY = "0x4AAAAAAGxiQ88VwKOxmviO";
@@ -402,6 +584,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
         let compiledBannedWordsRegex = null;
         let turnstileToken = null;
 
+        // --- 5B. BUTTON & KEYBOARD LISTENERS ---
         document.getElementById("submit-btn").addEventListener("click", submitEntry);
         document.getElementById("suck-input").addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
@@ -410,47 +593,68 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             }
         });
 
+        // --- 5C. MODAL POP-UP CONTROLS ---
         const legalModal = document.getElementById("legal-modal");
+        const turnstileModal = document.getElementById("turnstile-modal");
+
         document.getElementById("legal-link").addEventListener("click", function(e) {
             e.preventDefault();
             legalModal.style.display = "flex";
         });
-        document.getElementById("close-modal-btn").addEventListener("click", function() {
+        document.getElementById("close-legal-btn").addEventListener("click", function() {
             legalModal.style.display = "none";
         });
         legalModal.addEventListener("click", function(e) {
-            if (e.target === legalModal) {
-                legalModal.style.display = "none";
-            }
+            if (e.target === legalModal) legalModal.style.display = "none";
         });
 
+        document.getElementById("turnstile-privacy-link").addEventListener("click", function(e) {
+            e.preventDefault();
+            turnstileModal.style.display = "flex";
+        });
+        document.getElementById("close-turnstile-btn").addEventListener("click", function() {
+            turnstileModal.style.display = "none";
+        });
+        turnstileModal.addEventListener("click", function(e) {
+            if (e.target === turnstileModal) turnstileModal.style.display = "none";
+        });
+
+        // --- 5D. FAST STARTUP PARALLEL WORKER LOAD ---
         document.addEventListener("DOMContentLoaded", async () => {
             try {
                 if (window.supabase) {
                     db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 }
             } catch (err) {
-                console.error("Supabase init error:", err);
+                console.error("Supabase initialization error:", err);
             }
 
-            // Render Turnstile Widget cleanly (Forced dark theme & compact layout)
+            // Render Turnstile Widget as Invisible
             if (window.turnstile) {
-                window.turnstile.render("#turnstile-widget", {
-                    sitekey: TURNSTILE_SITE_KEY,
-                    theme: "dark",
-                    size: "compact",
-                    callback: function(token) {
-                        turnstileToken = token;
-                    }
-                });
+                try {
+                    window.turnstile.render("#turnstile-widget", {
+                        sitekey: TURNSTILE_SITE_KEY,
+                        theme: "dark",
+                        size: "compact",
+                        callback: function(token) {
+                            turnstileToken = token;
+                        }
+                    });
+                } catch (e) {
+                    console.warn("Turnstile loading warning:", e);
+                }
             }
 
             await Promise.all([
                 loadBannedWords(),
                 fetchEntries()
             ]);
+
+            // Activate intersections or touch scroll observers for list hover glows on mobile
+            initMobileScrollGlow();
         });
 
+        // --- 5E. BANNED WORDS DYNAMIC LOADER ---
         async function loadBannedWords() {
             try {
                 const response = await fetch('banned-words.txt?t=' + Date.now());
@@ -459,6 +663,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                     return;
                 }
                 const rawText = await response.text();
+                
                 const wordsArray = rawText.split('\n')
                     .map(line => line.trim())
                     .filter(line => line.length > 0 && !line.startsWith('#'))
@@ -475,7 +680,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 const escapedWords = wordsArray.map(w => w.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'));
                 compiledBannedWordsRegex = new RegExp('\\b(' + escapedWords.join('|') + ')\\b', 'i');
             } catch (err) {
-                console.error("Failed to load banned-words.txt, using fallback:", err);
                 useFailsafeRegex();
             }
         }
@@ -484,6 +688,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             compiledBannedWordsRegex = /\b(nigger|niggers|nigga|niggas|faggot|faggots|fag|fags|bitch|bitches|cunt|cunts|retard|retards|retarded|kike|jehovah|allah)\b/i;
         }
 
+        // --- 5F. RENDER DATABASE ROWS TO SCROLLBOX ---
         async function fetchEntries() {
             const listContainer = document.getElementById("entries-list");
             if (!db) return;
@@ -496,29 +701,33 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
 
                 if (error) {
                     console.error("Fetch error:", error);
-                    listContainer.innerHTML = `<div style="color: var(--accent-red); text-align: center; font-size: 0.85rem; padding: 20px;">Unable to load entries: ${error.message}</div>`;
                     return;
                 }
 
                 listContainer.innerHTML = "";
 
-                if (!data || data.length === 0) return;
+                if (!data || data.length === 0) {
+                    listContainer.style.display = "none";
+                    return;
+                }
+
+                listContainer.style.display = "block";
 
                 data.forEach((entry, index) => {
                     const itemNumber = index + 1;
                     const userVote = localStorage.getItem(`vote_state_${entry.id}`) || null;
 
                     const entryHtml = `
-                        <div class="entry-item">
+                        <div class="entry-item" data-id="${entry.id}">
                             <div class="entry-content">
                                 <span class="entry-number">${itemNumber}.</span>
                                 <span class="entry-text">${escapeHTML(entry.content)}</span>
                             </div>
                             <div class="vote-container">
-                                <button type="button" class="vote-btn ${userVote === 'up' ? 'active-up' : ''}" onclick="handleVote(${entry.id}, 'up')">
+                                <button type="button" class="vote-btn ${userVote === 'up' ? 'active-up' : ''}" onclick="handleVote(${entry.id}, 'up')" aria-label="Upvote">
                                     ▲ <span>${entry.upvotes || 0}</span>
                                 </button>
-                                <button type="button" class="vote-btn ${userVote === 'down' ? 'active-down' : ''}" onclick="handleVote(${entry.id}, 'down')">
+                                <button type="button" class="vote-btn ${userVote === 'down' ? 'active-down' : ''}" onclick="handleVote(${entry.id}, 'down')" aria-label="Downvote">
                                     ▼ <span>${entry.downvotes || 0}</span>
                                 </button>
                             </div>
@@ -531,45 +740,44 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             }
         }
 
+        // --- 5G. SUBMIT TEXT ENTRY ---
         async function submitEntry() {
             const inputField = document.getElementById("suck-input");
             const rawInput = inputField.value.trim();
 
             if (!rawInput) return;
 
-            // 1. Turnstile CAPTCHA Verification Check
+            // Step 1: Turnstile CAPTCHA Check
             if (!turnstileToken) {
-                alert("Please verify the Turnstile CAPTCHA before submitting!");
+                alert("Please wait a brief moment for background security verification, then try again.");
                 return;
             }
 
-            // 2. Filter Ban List check
+            // Step 2: Moderation Ban Check
             if (!compiledBannedWordsRegex) {
                 await loadBannedWords();
             }
             if (compiledBannedWordsRegex && compiledBannedWordsRegex.test(rawInput)) {
                 alert("Inappropriate word detected. Try again.");
                 inputField.value = "";
-                if (window.turnstile) window.turnstile.reset();
-                turnstileToken = null;
                 return;
             }
 
             if (!db) {
-                alert("Database offline. Please reload.");
+                alert("Database connection is initializing. Please try again in a moment.");
                 return;
             }
 
-            // 3. Simple Flat 10-Second Cooldown Check
+            // Step 3: Flat 10-Second Cooldown Check after first 3 submissions
             const now = Date.now();
             const nextAllowedTime = parseInt(localStorage.getItem("next_allowed_submit_time") || "0", 10);
             if (now < nextAllowedTime) {
                 const secondsLeft = Math.ceil((nextAllowedTime - now) / 1000);
-                alert(`Please wait ${secondsLeft} seconds before submitting again.`);
+                alert(`Please wait ${secondsLeft} seconds before submitting another entry.`);
                 return;
             }
 
-            // 4. Duplicate Check
+            // Step 4: Duplicate Verification
             const lowerInput = rawInput.toLowerCase();
             const existingTexts = Array.from(document.querySelectorAll('.entry-text')).map(el => el.innerText.trim().toLowerCase());
             if (existingTexts.includes(lowerInput)) {
@@ -582,6 +790,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             submitBtn.disabled = true;
 
             try {
+                // Step 5: Save Entry Row to Database
                 const { error } = await db
                     .from('entries')
                     .insert([{ content: rawInput }]);
@@ -597,7 +806,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                     return;
                 }
 
-                // Count submissions and set a flat 10-second cooldown after 3rd entry
+                // Step 6: Increment local submission tracker
                 let submitCount = parseInt(localStorage.getItem("user_submit_count") || "0", 10) + 1;
                 localStorage.setItem("user_submit_count", submitCount.toString());
 
@@ -608,17 +817,22 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 inputField.value = "";
                 submitBtn.disabled = false;
                 
-                // Reset Turnstile token for next submission
-                if (window.turnstile) window.turnstile.reset();
-                turnstileToken = null;
+                if (window.turnstile) {
+                    try { window.turnstile.reset(); } catch (e) {}
+                }
 
-                fetchEntries();
+                await fetchEntries();
+                
+                // Smooth scroll to the newest item inside our red box
+                const listContainer = document.getElementById("entries-list");
+                listContainer.scrollTop = listContainer.scrollHeight;
             } catch (err) {
-                alert("Network error.");
+                alert("Network error. Please try again.");
                 submitBtn.disabled = false;
             }
         }
 
+        // --- 5H. VOTING LOGIC ---
         async function handleVote(id, requestedVote) {
             if (!db) return;
             const voteKey = `vote_state_${id}`;
@@ -652,6 +866,38 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             fetchEntries();
         }
 
+        // --- 5I. INTERSECTION OBSERVER FOR MOBILE SCROLL GLOW ---
+        // Beginner Note: Tracks when list cards are scrolled into the middle
+        // of a mobile phone screen and flashes a brief, gorgeous neon glow.
+        function initMobileScrollGlow() {
+            if (!('IntersectionObserver' in window)) return;
+
+            const observerOptions = {
+                root: document.getElementById("entries-list"),
+                rootMargin: "-25% 0px -25% 0px", // Triggers on items in the center 50% of screen
+                threshold: 0.6
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('scroll-focus');
+                    } else {
+                        entry.target.classList.remove('scroll-focus');
+                    }
+                });
+            }, observerOptions);
+
+            // Re-bind observer targets every time database fetches new items
+            const listObserver = new MutationObserver(() => {
+                const items = document.querySelectorAll('.entry-item');
+                items.forEach(item => observer.observe(item));
+            });
+
+            listObserver.observe(document.getElementById("entries-list"), { childList: true });
+        }
+
+        // --- 5J. SECURITY SANITIZER ---
         function escapeHTML(str) {
             return str.replace(/[&<>'"]/g, 
                 tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
