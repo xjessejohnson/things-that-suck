@@ -66,213 +66,186 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
          font sizes, and how the site adapts to mobile phones vs. desktop screens.
          ======================================================================= -->
     <style>
-        /* Color Palette Variables - Change a color here to update it everywhere */
         :root {
             --bg-color: #000000;
-            --card-bg: #0d0d0d;
-            --border-color: #1f1f1f;
-            --border-focus: #444444;
+            --card-bg: #0c0c0c;
+            --border-color: #333333;
             --text-primary: #ffffff;
             --text-secondary: #888888;
             --accent-red: #ff3333;
             --accent-green: #00ff66;
-            --btn-hover: #181818;
-            --touch-target: 46px; /* 46px height makes buttons easy to tap on phones */
+            --btn-hover: #222222;
         }
 
-        /* Reset browser defaults so the site looks identical on iPhone, Android, and PC */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Main Page Background & Alignment */
         body {
             background-color: var(--bg-color);
             color: var(--text-primary);
-            padding: 16px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            -webkit-font-smoothing: antialiased;
         }
 
-        /* Main Content Wrapper (Keeps content centered and readable) */
-        main.container {
+        .container {
             width: 100%;
-            max-width: 540px;
-            margin-top: 12px;
+            max-width: 600px;
+            margin-top: 20px;
             flex: 1;
         }
 
         /* Old-school Sierra / Arcade Pixel Font Title */
         h1.retro-title {
             font-family: 'Press Start 2P', monospace !important;
-            font-size: clamp(1rem, 4.5vw, 1.3rem) !important; /* Automatically scales on small phones */
+            font-size: 1.25rem !important;
             text-align: center;
-            line-height: 1.6;
-            margin-bottom: 10px;
+            line-height: 1.7;
+            margin-bottom: 12px;
             color: #ffffff !important;
-            text-shadow: 2px 2px 0px var(--accent-red) !important;
+            text-shadow: 3px 3px 0px var(--accent-red) !important;
             text-transform: uppercase;
         }
 
-        /* Subtitle Catchline under the main title */
         .catchline {
             text-align: center;
-            color: #d4d4d4;
-            font-size: 0.95rem;
-            font-weight: 500;
-            margin-bottom: 18px;
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 20px;
             line-height: 1.4;
-            padding: 0 8px;
         }
 
-        /* Red Warning Box for Rules */
         .warning-banner {
-            background-color: rgba(255, 51, 51, 0.04);
-            border: 1px dashed rgba(255, 51, 51, 0.6);
+            background-color: rgba(255, 51, 51, 0.05);
+            border: 2px solid var(--accent-red);
             color: var(--accent-red);
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             text-align: center;
             padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 22px;
-            line-height: 1.45;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            line-height: 1.5;
         }
 
-        /* Top Input Box Container */
         .input-section {
             background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 14px;
-            border-radius: 12px;
-            margin-bottom: 22px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--border-color);
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 25px;
         }
 
         .input-container {
             display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 14px;
+            flex-direction: column;
+            gap: 12px;
         }
 
-        /* Where users type their entry */
         input[type="text"] {
-            flex-grow: 1;
-            min-width: 0; /* Prevents overflow on narrow mobile screens */
+            width: 100%;
             background-color: #000000;
-            border: 1px solid var(--border-color);
+            border: 2px solid var(--border-color);
             color: var(--text-primary);
-            padding: 0 14px;
-            border-radius: 8px;
-            font-size: 16px; /* 16px prevents iOS Safari from auto-zooming when tapping the box */
+            padding: 12px 14px;
+            border-radius: 4px;
+            font-size: 1rem;
             outline: none;
-            height: var(--touch-target);
-            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         input[type="text"]:focus {
-            border-color: var(--border-focus);
-            box-shadow: 0 0 10px rgba(255, 51, 51, 0.15);
+            border-color: #666666;
         }
 
-        /* White Submit Button */
+        /* Side-by-side action area for Submit and CAPTCHA */
+        .action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap; /* Wraps cleanly on extremely narrow screens */
+        }
+
         button.submit-btn {
             background-color: var(--text-primary);
             color: var(--bg-color);
             border: none;
-            padding: 0 18px;
-            border-radius: 8px;
+            padding: 12px 24px;
+            border-radius: 4px;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             cursor: pointer;
             text-transform: uppercase;
-            height: var(--touch-target);
-            flex-shrink: 0;
-            transition: transform 0.1s, background-color 0.2s;
+            height: 38px;
         }
 
         button.submit-btn:hover {
-            background-color: #e0e0e0;
-        }
-
-        button.submit-btn:active {
-            transform: scale(0.96);
+            background-color: #dddddd;
         }
 
         button.submit-btn:disabled {
-            opacity: 0.4;
+            opacity: 0.5;
             cursor: not-allowed;
         }
 
-        /* Center Turnstile container on mobile */
         .turnstile-container {
             display: flex;
-            justify-content: center;
-            margin-top: 6px;
+            align-items: center;
+            height: 38px;
         }
 
-        /* Individual List Entry Cards */
         .entry-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 16px;
+            padding: 16px;
             background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            margin-bottom: 10px;
-            gap: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 12px;
         }
 
         .entry-content {
             display: flex;
-            gap: 10px;
-            font-size: 0.98rem;
+            gap: 12px;
+            font-size: 1.05rem;
             align-items: flex-start;
-            flex: 1;
-            min-width: 0;
+            padding-right: 15px;
         }
 
         .entry-number {
             color: var(--text-secondary);
             font-weight: 700;
-            flex-shrink: 0;
         }
 
         .entry-text {
             color: var(--text-primary);
             word-break: break-word;
-            line-height: 1.4;
         }
 
-        /* Upvote / Downvote Button Group */
         .vote-container {
             display: flex;
-            gap: 6px;
+            gap: 8px;
             flex-shrink: 0;
         }
 
         .vote-btn {
-            background-color: #000000;
-            border: 1px solid var(--border-color);
+            background: none;
+            border: 2px solid var(--border-color);
             color: var(--text-secondary);
-            min-height: 38px;
-            padding: 0 11px;
-            border-radius: 8px;
+            padding: 6px 10px;
+            border-radius: 4px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 5px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            transition: all 0.15s ease;
+            gap: 4px;
+            font-size: 0.85rem;
         }
 
         .vote-btn:hover {
@@ -280,34 +253,27 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             color: var(--text-primary);
         }
 
-        .vote-btn:active {
-            transform: scale(0.94);
-        }
-
-        /* Green highlight when user upvotes */
         .vote-btn.active-up {
             border-color: var(--accent-green);
             color: var(--accent-green);
             background-color: rgba(0, 255, 102, 0.1);
         }
 
-        /* Red highlight when user downvotes */
         .vote-btn.active-down {
             border-color: var(--accent-red);
             color: var(--accent-red);
             background-color: rgba(255, 51, 51, 0.1);
         }
 
-        /* Bottom Copyright Footer */
         footer {
             width: 100%;
-            max-width: 540px;
+            max-width: 600px;
             text-align: center;
-            padding: 24px 0 16px 0;
-            margin-top: 32px;
-            border-top: 1px solid #141414;
+            padding: 30px 0 15px 0;
+            margin-top: 40px;
+            border-top: 1px solid #1a1a1a;
             color: var(--text-secondary);
-            font-size: 0.78rem;
+            font-size: 0.8rem;
         }
 
         footer a {
@@ -320,7 +286,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             color: var(--accent-red);
         }
 
-        /* Legal Disclaimer Pop-Up Modal */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -328,34 +293,34 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.88);
+            background-color: rgba(0, 0, 0, 0.85);
             justify-content: center;
             align-items: center;
-            padding: 16px;
+            padding: 20px;
             z-index: 1000;
         }
 
         .modal-box {
             background-color: var(--card-bg);
-            border: 1px solid var(--border-focus);
-            border-radius: 14px;
-            max-width: 440px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            max-width: 480px;
             width: 100%;
             padding: 24px;
             color: var(--text-primary);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
         }
 
         .modal-title {
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.1rem;
             margin-bottom: 12px;
             color: var(--accent-red);
             text-transform: uppercase;
         }
 
         .modal-text {
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             color: #cccccc;
             line-height: 1.6;
             margin-bottom: 20px;
@@ -365,59 +330,54 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             background-color: var(--text-primary);
             color: var(--bg-color);
             border: none;
-            padding: 12px 18px;
-            border-radius: 8px;
+            padding: 10px 18px;
+            border-radius: 4px;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
             text-transform: uppercase;
-            font-size: 0.85rem;
+        }
+
+        .modal-close-btn:hover {
+            background-color: #dddddd;
         }
     </style>
 </head>
 <body>
 
-    <!-- =======================================================================
-         SECTION 4: HTML PAGE STRUCTURE (WHAT VISITORS SEE ON SCREEN)
-         Beginner Note: <main> holds the title, warning, input box, and the
-         empty <div id="entries-list"> where database items are injected.
-         ======================================================================= -->
-    <main class="container">
-        <header>
-            <h1 class="retro-title">List of things that suck</h1>
-            <p class="catchline">Where you can anonymously tell the world what sucks!</p>
-            
-            <div class="warning-banner">
-                No racial, derogatory, or hate speech allowed. Our database will block these inputs; if they are bypassed, your IP will be banned.
-            </div>
-        </header>
+    <div class="container">
+        <h1 class="retro-title">List of things that suck</h1>
+        <p class="catchline">Where you can anonymously tell the world what sucks!</p>
+        
+        <div class="warning-banner">
+            No racial, derogatory, or hate speech allowed. Our database will block these inputs; if they are bypassed, your IP will be banned.
+        </div>
 
-        <!-- User Submission Box (No numbering prefix, includes example placeholder) -->
-        <section class="input-section" aria-label="Submit a new entry">
+        <div class="input-section">
             <div class="input-container">
-                <input type="text" id="suck-input" maxlength="150" placeholder="Example Input: My boss" autocomplete="off" aria-label="Enter something that sucks">
-                <button type="button" class="submit-btn" id="submit-btn">Submit</button>
+                <input type="text" id="suck-input" maxlength="150" placeholder="Example Input: My boss" autocomplete="off">
+                
+                <!-- Action Row holding Submit Button and Turnstile Side-By-Side -->
+                <div class="action-row">
+                    <button type="button" class="submit-btn" id="submit-btn">Submit</button>
+                    <div class="turnstile-container">
+                        <div id="turnstile-widget"></div>
+                    </div>
+                </div>
             </div>
+        </div>
 
-            <!-- Cloudflare Turnstile Target Container -->
-            <div class="turnstile-container">
-                <div id="turnstile-widget"></div>
-            </div>
-        </section>
+        <div id="entries-list"></div>
+    </div>
 
-        <!-- Dynamic List Container: Stays completely blank until entries exist -->
-        <section id="entries-list" aria-live="polite"></section>
-    </main>
-
-    <!-- Copyright Footer with Clickable Name -->
     <footer>
-        &copy; 2026 - 2027 <a id="legal-link" role="button" tabindex="0">Jesse Johnson</a>. All rights reserved.
+        &copy; 2026 - 2027 <a id="legal-link">Jesse Johnson</a>. All rights reserved.
     </footer>
 
-    <!-- Legal Disclaimer Modal (Hidden until "Jesse Johnson" is clicked) -->
-    <div class="modal-overlay" id="legal-modal" role="dialog" aria-modal="true">
+    <!-- Legal Disclaimer Modal -->
+    <div class="modal-overlay" id="legal-modal">
         <div class="modal-box">
-            <div class="modal-title">⚖️ Legal Disclaimer &amp; Terms of Use</div>
+            <div class="modal-title">⚖️ Legal Disclaimer & Terms of Use</div>
             <div class="modal-text">
                 <p style="margin-bottom: 10px;">
                     While this website is designed and copyrighted by <strong>Jesse Johnson</strong>, he assumes <strong>zero responsibility or liability</strong> for the entries submitted by anonymous guests.
@@ -429,18 +389,11 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                     In accordance with <strong>47 U.S.C. &sect; 230 (Section 230 of the Communications Decency Act)</strong>, the operator of this interactive computer service shall not be treated as the publisher or speaker of any information provided by third-party anonymous users.
                 </p>
             </div>
-            <button type="button" class="modal-close-btn" id="close-modal-btn">I Understand &amp; Close</button>
+            <button type="button" class="modal-close-btn" id="close-modal-btn">I Understand & Close</button>
         </div>
     </div>
 
-    <!-- =======================================================================
-         SECTION 5: JAVASCRIPT APPLICATION LOGIC
-         Beginner Note: This script connects to your Supabase database, loads
-         your banned-words.txt file, checks for duplicates, enforces the
-         progressive cooldown timer, and handles upvoting/downvoting.
-         ======================================================================= -->
     <script>
-        // --- 5A. DATABASE CREDENTIALS ---
         const SUPABASE_URL = "https://yynfqzjdhjimxsmvgbqx.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5bmZxempkaGppbXhzbXZnYnF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNTMwNzYsImV4cCI6MjExMjkyOTA3Nn0.FG5GHQZf_-qH7RTv6D5_lhtBqLXzoIc8w_Y1ZddIFdA"; 
         const TURNSTILE_SITE_KEY = "0x4AAAAAAGxiQ88VwKOxmviO";
@@ -449,7 +402,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
         let compiledBannedWordsRegex = null;
         let turnstileToken = null;
 
-        // --- 5B. BUTTON & KEYBOARD LISTENERS ---
         document.getElementById("submit-btn").addEventListener("click", submitEntry);
         document.getElementById("suck-input").addEventListener("keydown", function(e) {
             if (e.key === "Enter") {
@@ -458,7 +410,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             }
         });
 
-        // --- 5C. LEGAL POP-UP MODAL CONTROLS ---
         const legalModal = document.getElementById("legal-modal");
         document.getElementById("legal-link").addEventListener("click", function(e) {
             e.preventDefault();
@@ -473,19 +424,16 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             }
         });
 
-        // --- 5D. FAST STARTUP INITIALIZATION ---
-        // Beginner Note: Runs as soon as the HTML finishes loading. It initializes
-        // Supabase and loads both the ban list and database entries in parallel for speed.
         document.addEventListener("DOMContentLoaded", async () => {
             try {
                 if (window.supabase) {
                     db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 }
             } catch (err) {
-                console.error("Supabase initialization error:", err);
+                console.error("Supabase init error:", err);
             }
 
-            // Render Turnstile Widget Safely (Forced dark theme and compact sizing)
+            // Render Turnstile Widget cleanly (Forced dark theme & compact layout)
             if (window.turnstile) {
                 window.turnstile.render("#turnstile-widget", {
                     sitekey: TURNSTILE_SITE_KEY,
@@ -497,14 +445,12 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 });
             }
 
-            // Load banned-words.txt and database entries simultaneously
             await Promise.all([
                 loadBannedWords(),
                 fetchEntries()
             ]);
         });
 
-        // --- 5E. BANNED WORDS LOADER (Reads banned-words.txt from your GitHub) ---
         async function loadBannedWords() {
             try {
                 const response = await fetch('banned-words.txt?t=' + Date.now());
@@ -513,8 +459,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                     return;
                 }
                 const rawText = await response.text();
-                
-                // Ignore '#' comment lines, split by commas/spaces, and clean up words
                 const wordsArray = rawText.split('\n')
                     .map(line => line.trim())
                     .filter(line => line.length > 0 && !line.startsWith('#'))
@@ -528,21 +472,18 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                     return;
                 }
 
-                // Build a fast, case-insensitive RegEx pattern matching whole words
                 const escapedWords = wordsArray.map(w => w.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'));
                 compiledBannedWordsRegex = new RegExp('\\b(' + escapedWords.join('|') + ')\\b', 'i');
             } catch (err) {
-                console.error("Error loading banned-words.txt, activating backup filter:", err);
+                console.error("Failed to load banned-words.txt, using fallback:", err);
                 useFailsafeRegex();
             }
         }
 
-        // Backup filter in case banned-words.txt is ever missing
         function useFailsafeRegex() {
             compiledBannedWordsRegex = /\b(nigger|niggers|nigga|niggas|faggot|faggots|fag|fags|bitch|bitches|cunt|cunts|retard|retards|retarded|kike|jehovah|allah)\b/i;
         }
 
-        // --- 5F. FETCH & DISPLAY ENTRIES FROM SUPABASE ---
         async function fetchEntries() {
             const listContainer = document.getElementById("entries-list");
             if (!db) return;
@@ -555,15 +496,14 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
 
                 if (error) {
                     console.error("Fetch error:", error);
+                    listContainer.innerHTML = `<div style="color: var(--accent-red); text-align: center; font-size: 0.85rem; padding: 20px;">Unable to load entries: ${error.message}</div>`;
                     return;
                 }
 
                 listContainer.innerHTML = "";
 
-                // If database has 0 entries, leave the list area completely blank
                 if (!data || data.length === 0) return;
 
-                // Loop through entries and build numbered HTML cards (1., 2., 3...)
                 data.forEach((entry, index) => {
                     const itemNumber = index + 1;
                     const userVote = localStorage.getItem(`vote_state_${entry.id}`) || null;
@@ -575,10 +515,10 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                                 <span class="entry-text">${escapeHTML(entry.content)}</span>
                             </div>
                             <div class="vote-container">
-                                <button type="button" class="vote-btn ${userVote === 'up' ? 'active-up' : ''}" onclick="handleVote(${entry.id}, 'up')" aria-label="Upvote">
+                                <button type="button" class="vote-btn ${userVote === 'up' ? 'active-up' : ''}" onclick="handleVote(${entry.id}, 'up')">
                                     ▲ <span>${entry.upvotes || 0}</span>
                                 </button>
-                                <button type="button" class="vote-btn ${userVote === 'down' ? 'active-down' : ''}" onclick="handleVote(${entry.id}, 'down')" aria-label="Downvote">
+                                <button type="button" class="vote-btn ${userVote === 'down' ? 'active-down' : ''}" onclick="handleVote(${entry.id}, 'down')">
                                     ▼ <span>${entry.downvotes || 0}</span>
                                 </button>
                             </div>
@@ -587,24 +527,23 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                     listContainer.insertAdjacentHTML('beforeend', entryHtml);
                 });
             } catch (err) {
-                console.error("Unexpected fetch exception:", err);
+                console.error("Fetch exception:", err);
             }
         }
 
-        // --- 5G. SUBMIT NEW ENTRY (With Ban Check, Progressive Timer & Duplicate Check) ---
         async function submitEntry() {
             const inputField = document.getElementById("suck-input");
             const rawInput = inputField.value.trim();
 
             if (!rawInput) return;
 
-            // Step 1: Turnstile CAPTCHA Verification Check
+            // 1. Turnstile CAPTCHA Verification Check
             if (!turnstileToken) {
                 alert("Please verify the Turnstile CAPTCHA before submitting!");
                 return;
             }
 
-            // Step 2: Check input against banned-words.txt
+            // 2. Filter Ban List check
             if (!compiledBannedWordsRegex) {
                 await loadBannedWords();
             }
@@ -617,20 +556,20 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             }
 
             if (!db) {
-                alert("Database connection is initializing. Please try again in a moment.");
+                alert("Database offline. Please reload.");
                 return;
             }
 
-            // Step 3: Progressive Cooldown Timer (First 3 entries instant, then flat 10s cooldown)
+            // 3. Simple Flat 10-Second Cooldown Check
             const now = Date.now();
             const nextAllowedTime = parseInt(localStorage.getItem("next_allowed_submit_time") || "0", 10);
             if (now < nextAllowedTime) {
                 const secondsLeft = Math.ceil((nextAllowedTime - now) / 1000);
-                alert(`Please wait ${secondsLeft} seconds before submitting another entry.`);
+                alert(`Please wait ${secondsLeft} seconds before submitting again.`);
                 return;
             }
 
-            // Step 4: Check if entry already exists on the page
+            // 4. Duplicate Check
             const lowerInput = rawInput.toLowerCase();
             const existingTexts = Array.from(document.querySelectorAll('.entry-text')).map(el => el.innerText.trim().toLowerCase());
             if (existingTexts.includes(lowerInput)) {
@@ -643,7 +582,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             submitBtn.disabled = true;
 
             try {
-                // Step 5: Save to Supabase Database
                 const { error } = await db
                     .from('entries')
                     .insert([{ content: rawInput }]);
@@ -659,7 +597,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                     return;
                 }
 
-                // Step 6: Update user's submission counter and set flat 10s timer if >= 3 entries
+                // Count submissions and set a flat 10-second cooldown after 3rd entry
                 let submitCount = parseInt(localStorage.getItem("user_submit_count") || "0", 10) + 1;
                 localStorage.setItem("user_submit_count", submitCount.toString());
 
@@ -676,21 +614,17 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
 
                 fetchEntries();
             } catch (err) {
-                alert("Network error. Please try again.");
+                alert("Network error.");
                 submitBtn.disabled = false;
             }
         }
 
-        // --- 5H. VOTING LOGIC (Mutually Exclusive Upvote/Downvote Toggle) ---
-        // Beginner Note: Prevents voting both up and down on the same item,
-        // and allows users to switch their vote or click again to undo it.
         async function handleVote(id, requestedVote) {
             if (!db) return;
             const voteKey = `vote_state_${id}`;
             const currentVote = localStorage.getItem(voteKey);
 
             if (currentVote === requestedVote) {
-                // User tapped their active vote again -> Undo vote
                 if (requestedVote === 'up') {
                     await db.rpc('decrement_upvote', { entry_id: id });
                 } else {
@@ -698,7 +632,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 }
                 localStorage.removeItem(voteKey);
             } else if (currentVote && currentVote !== requestedVote) {
-                // User changed their mind -> Remove old vote and add new vote
                 if (requestedVote === 'up') {
                     await db.rpc('decrement_downvote', { entry_id: id });
                     await db.rpc('upvote_entry', { entry_id: id });
@@ -708,7 +641,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 }
                 localStorage.setItem(voteKey, requestedVote);
             } else {
-                // First time voting on this item
                 if (requestedVote === 'up') {
                     await db.rpc('upvote_entry', { entry_id: id });
                 } else {
@@ -720,7 +652,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             fetchEntries();
         }
 
-        // --- 5I. SECURITY SANITIZER (Prevents users from injecting HTML/JavaScript code) ---
         function escapeHTML(str) {
             return str.replace(/[&<>'"]/g, 
                 tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
