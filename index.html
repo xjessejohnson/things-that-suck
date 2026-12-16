@@ -2,7 +2,7 @@
 ================================================================================
 PROPRIETARY SOFTWARE & SOURCE CODE NOTICE
 ================================================================================
-Website: List of Things That Suck
+Website: List of things that suck
 Author & Designer: Jesse Johnson
 Copyright: © 2026 - 2027 Jesse Johnson. All Rights Reserved.
 
@@ -24,10 +24,12 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
 <head>
     <!-- =======================================================================
          SECTION 1: SEO, WEB CRAWLER & SOCIAL SHARING META TAGS
+         Beginner Note: The <title> tag below controls the exact text shown on
+         the browser tab at the top of the screen.
          ======================================================================= -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>List of Things That Suck | Anonymous Community Ranker</title>
+    <title>List of things that suck</title>
     
     <!-- Search Engine Crawler Instructions -->
     <meta name="description" content="Where you can anonymously tell the world what sucks! Submit your biggest pet peeves, vote on community entries, and rank the ultimate list of things that suck.">
@@ -38,16 +40,16 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
 
     <!-- Open Graph / Social Media Preview Tags -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="List of Things That Suck">
+    <meta property="og:title" content="List of things that suck">
     <meta property="og:description" content="Where you can anonymously tell the world what sucks! Add to the list and vote on entries.">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="List of Things That Suck">
+    <meta name="twitter:title" content="List of things that suck">
     <meta name="twitter:description" content="Where you can anonymously tell the world what sucks!">
 
     <!-- =======================================================================
          SECTION 2: EXTERNAL FONTS, DATABASE & TURNSTILE SCRIPTS
-         Beginner Note: Scripts are loaded asynchoronously with 'defer' so the
-         visual layout finishes drawing instantly without freezing up.
+         Beginner Note: 'defer' loads external scripts in the background so your
+         page pops up immediately with zero lag.
          ======================================================================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +58,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 
     <!-- =======================================================================
-         SECTION 3: CSS STYLING (VISUAL DESIGN & RESPONSIVE LAYOUTS)
+         SECTION 3: CSS STYLING (3D GLASSMORPHISM, ROUNDED RED BOX & GLOWS)
          ======================================================================= -->
     <style>
         /* Color Palette Variables */
@@ -70,7 +72,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             --accent-red: #ff3333;
             --accent-green: #00ff66;
             --btn-hover: #181818;
-            --touch-target: 46px;
+            --touch-target: 48px;
         }
 
         /* Reset browser defaults */
@@ -134,29 +136,29 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             font-size: 0.78rem;
             text-align: center;
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 18px;
             line-height: 1.45;
         }
 
-        /* Top Input Container Wrapper */
+        /* Top Input Container Wrapper (Sits ABOVE the red list box) */
         .input-section {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 16px;
-            border-radius: 12px;
+            padding: 14px;
+            border-radius: 14px;
             margin-bottom: 18px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
         }
 
-        /* Adaptive Row: Wraps to columns gracefully on small screens */
+        /* Keeps Input on Left and Submit Button on Right */
         .input-container {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 440px) {
             .input-container {
                 flex-direction: column;
                 align-items: stretch;
@@ -170,7 +172,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             border: 1px solid var(--border-color);
             color: var(--text-primary);
             padding: 0 14px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 16px;
             outline: none;
             height: var(--touch-target);
@@ -179,45 +181,85 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
 
         input[type="text"]:focus {
             border-color: var(--border-focus);
-            box-shadow: 0 0 10px rgba(255, 51, 51, 0.15);
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.18);
         }
 
         /* ===================================================================
-           PREMIUM GLASSMORPHIC SUBMIT BUTTON (WITH RETRO PIXEL FONT)
+           TRUE 3D SHINY GLASSMORPHIC SUBMIT BUTTON (WITH RETRO PIXEL FONT)
+           Beginner Note: Uses a multi-stop glossy gradient, top/left bright
+           glass edge borders, inner 3D bevel reflections, and a top-half
+           specular shine overlay (::before) so it looks like real shiny glass.
            =================================================================== */
         button.submit-btn {
+            position: relative;
+            overflow: hidden;
             font-family: 'Press Start 2P', monospace !important;
-            font-size: 0.75rem !important;
-            letter-spacing: 0.05em;
+            font-size: 0.72rem !important;
+            letter-spacing: 0.06em;
             color: #ffffff !important;
-            background: rgba(255, 255, 255, 0.05) !important;
-            border: 1.5px solid var(--accent-red) !important;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 8px rgba(255, 51, 51, 0.7);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.26) 0%,
+                rgba(255, 80, 80, 0.14) 45%,
+                rgba(255, 255, 255, 0.05) 100%
+            ) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.55) !important;
+            border-left: 1px solid rgba(255, 255, 255, 0.35) !important;
+            border-right: 1px solid rgba(255, 51, 51, 0.45) !important;
+            border-bottom: 1px solid rgba(255, 51, 51, 0.65) !important;
             padding: 0 20px;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             text-transform: uppercase;
             height: var(--touch-target);
             flex-shrink: 0;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 4px 15px rgba(255, 51, 51, 0.1);
-            transition: all 0.2s ease-in-out;
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            box-shadow:
+                0 6px 18px rgba(255, 51, 51, 0.22),
+                inset 0 1px 1px rgba(255, 255, 255, 0.6),
+                inset 0 -2px 6px rgba(255, 51, 51, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        /* Glossy top-half window reflection across the button */
+        button.submit-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.32) 0%,
+                rgba(255, 255, 255, 0.04) 100%
+            );
+            border-radius: 9px 9px 0 0;
+            pointer-events: none;
         }
 
         button.submit-btn:hover:not(:disabled) {
-            background: rgba(255, 51, 51, 0.1) !important;
-            box-shadow: 0 0 15px rgba(255, 51, 51, 0.35);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.36) 0%,
+                rgba(255, 51, 51, 0.28) 50%,
+                rgba(255, 255, 255, 0.1) 100%
+            ) !important;
+            box-shadow:
+                0 0 22px rgba(255, 51, 51, 0.5),
+                inset 0 1px 2px rgba(255, 255, 255, 0.8),
+                inset 0 -2px 8px rgba(255, 51, 51, 0.4);
             transform: translateY(-1px);
         }
 
         button.submit-btn:active:not(:disabled) {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
         button.submit-btn:disabled {
             opacity: 0.35;
-            border-color: #444444 !important;
-            box-shadow: none;
             cursor: not-allowed;
         }
 
@@ -227,32 +269,68 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
         }
 
         /* ===================================================================
-           SCROLLABLE RED-OUTLINED LIST BOX
+           RED-OUTLINED OUTER FRAME & SHINY GLASSMORPHIC SCROLLBAR
+           Beginner Note: By putting the border-radius and overflow:hidden on
+           #red-list-frame, all 4 corners (including the right side next to the
+           scrollbar) stay 100% rounded and never get clipped!
            =================================================================== */
-        #entries-list {
+        #red-list-frame {
             background-color: #000000;
             border: 2px solid var(--accent-red);
-            border-radius: 14px;
-            padding: 14px;
-            max-height: 48vh;
-            overflow-y: auto;
-            box-shadow: 0 0 18px rgba(255, 51, 51, 0.12);
-            display: none;
+            border-radius: 16px;
+            overflow: hidden; /* Guarantees right-side corners stay perfectly round */
+            box-shadow:
+                0 0 20px rgba(255, 51, 51, 0.16),
+                inset 0 0 12px rgba(255, 51, 51, 0.08);
+            display: none; /* Shown automatically once at least 1 entry exists */
+            padding: 4px;
         }
 
+        #entries-list {
+            background-color: #000000;
+            border-radius: 12px;
+            padding: 10px;
+            max-height: 48vh;
+            overflow-y: auto;
+        }
+
+        /* Shiny Glassmorphic Scrollbar Track & Thumb */
         #entries-list::-webkit-scrollbar {
-            width: 6px;
+            width: 10px;
         }
+
         #entries-list::-webkit-scrollbar-track {
-            background: #080808;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            margin: 6px 0;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.8);
         }
+
         #entries-list::-webkit-scrollbar-thumb {
-            background: #441111;
-            border-radius: 8px;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.45) 0%,
+                rgba(255, 51, 51, 0.55) 50%,
+                rgba(255, 255, 255, 0.2) 100%
+            );
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow:
+                inset 0 1px 2px rgba(255, 255, 255, 0.7),
+                0 0 8px rgba(255, 51, 51, 0.4);
         }
+
         #entries-list::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-red);
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.65) 0%,
+                rgba(255, 51, 51, 0.85) 50%,
+                rgba(255, 255, 255, 0.35) 100%
+            );
+            box-shadow:
+                inset 0 1px 3px rgba(255, 255, 255, 0.9),
+                0 0 12px rgba(255, 51, 51, 0.8);
         }
 
         /* ===================================================================
@@ -288,7 +366,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             color: var(--text-secondary);
             font-weight: 700;
             flex-shrink: 0;
-            transition: color 0.25s ease;
+            transition: color 0.25s ease, text-shadow 0.25s ease;
         }
 
         .entry-text {
@@ -298,20 +376,20 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             transition: text-shadow 0.25s ease, color 0.25s ease;
         }
 
-        /* Neon Glow Effect on Hover/Scroll Active Focus */
+        /* Glowing Text & Border Effect when Hovered (PC) or Scrolled (Mobile) */
         .entry-item:hover, .entry-item.scroll-focus {
-            border-color: rgba(255, 51, 51, 0.4);
-            box-shadow: 0 0 12px rgba(255, 51, 51, 0.15);
-            transform: translateX(2px);
+            border-color: rgba(255, 51, 51, 0.5);
+            box-shadow: 0 0 14px rgba(255, 51, 51, 0.18);
         }
 
         .entry-item:hover .entry-text, .entry-item.scroll-focus .entry-text {
             color: #ffffff;
-            text-shadow: 0 0 8px rgba(255, 51, 51, 0.6);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.65), 0 0 14px rgba(255, 51, 51, 0.75);
         }
 
         .entry-item:hover .entry-number, .entry-item.scroll-focus .entry-number {
             color: var(--accent-red);
+            text-shadow: 0 0 8px rgba(255, 51, 51, 0.7);
         }
 
         /* Voting Controls */
@@ -368,7 +446,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             border-top: 1px solid #141414;
             color: var(--text-secondary);
             font-size: 0.76rem;
-            line-height: 1.7;
+            line-height: 1.8;
         }
 
         footer a {
@@ -474,6 +552,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             </div>
         </header>
 
+        <!-- Input Box & Shiny Glassmorphic Submit Button (Sits ABOVE the red list box) -->
         <section class="input-section" aria-label="Submit a new entry">
             <div class="input-container">
                 <input type="text" id="suck-input" maxlength="150" placeholder="Example Input: My boss" autocomplete="off" aria-label="Enter something that sucks">
@@ -486,13 +565,21 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             </div>
         </section>
 
-        <!-- Scrollable Red-Outlined Container -->
-        <section id="entries-list" aria-live="polite"></section>
+        <!-- Rounded Red-Outlined Outer Frame holding the Scrollable List -->
+        <div id="red-list-frame">
+            <section id="entries-list" aria-live="polite"></section>
+        </div>
     </main>
 
+    <!-- Footer with Copyright, Buy Me a Coffee Link, and Turnstile Privacy Policy -->
     <footer>
-        <div>&copy; 2026 - 2027 <a id="legal-link" role="button" tabindex="0">Jesse Johnson</a>. All rights reserved.</div>
-        <div>Protected by Cloudflare Turnstile &bull; <a id="turnstile-privacy-link" role="button" tabindex="0">Turnstile Privacy Policy</a></div>
+        <div>
+            &copy; 2026 - 2027 <a id="legal-link" role="button" tabindex="0">Jesse Johnson</a>. All rights reserved. &bull; 
+            <a href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+        </div>
+        <div>
+            Protected by Cloudflare Turnstile &bull; <a id="turnstile-privacy-link" role="button" tabindex="0">Turnstile Privacy Policy</a>
+        </div>
     </footer>
 
     <!-- MODAL 1: Jesse Johnson Legal Disclaimer -->
@@ -619,7 +706,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             if (e.target === turnstileModal) turnstileModal.style.display = "none";
         });
 
-        // --- 5D. FAST STARTUP PARALLEL WORKER LOAD ---
+        // --- 5D. FAST STARTUP INITIALIZATION ---
         document.addEventListener("DOMContentLoaded", async () => {
             try {
                 if (window.supabase) {
@@ -629,19 +716,17 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 console.error("Supabase initialization error:", err);
             }
 
-            // Render Turnstile Widget as Invisible
+            // Initialize Invisible Turnstile Safely
             if (window.turnstile) {
                 try {
                     window.turnstile.render("#turnstile-widget", {
                         sitekey: TURNSTILE_SITE_KEY,
-                        theme: "dark",
-                        size: "compact",
                         callback: function(token) {
                             turnstileToken = token;
                         }
                     });
                 } catch (e) {
-                    console.warn("Turnstile loading warning:", e);
+                    console.warn("Turnstile warning:", e);
                 }
             }
 
@@ -650,7 +735,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 fetchEntries()
             ]);
 
-            // Activate intersections or touch scroll observers for list hover glows on mobile
             initMobileScrollGlow();
         });
 
@@ -688,8 +772,9 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             compiledBannedWordsRegex = /\b(nigger|niggers|nigga|niggas|faggot|faggots|fag|fags|bitch|bitches|cunt|cunts|retard|retards|retarded|kike|jehovah|allah)\b/i;
         }
 
-        // --- 5F. RENDER DATABASE ROWS TO SCROLLBOX ---
+        // --- 5F. RENDER DATABASE ROWS INSIDE ROUNDED RED FRAME ---
         async function fetchEntries() {
+            const redFrame = document.getElementById("red-list-frame");
             const listContainer = document.getElementById("entries-list");
             if (!db) return;
 
@@ -707,11 +792,11 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 listContainer.innerHTML = "";
 
                 if (!data || data.length === 0) {
-                    listContainer.style.display = "none";
+                    redFrame.style.display = "none";
                     return;
                 }
 
-                listContainer.style.display = "block";
+                redFrame.style.display = "block";
 
                 data.forEach((entry, index) => {
                     const itemNumber = index + 1;
@@ -747,13 +832,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
 
             if (!rawInput) return;
 
-            // Step 1: Turnstile CAPTCHA Check
-            if (!turnstileToken) {
-                alert("Please wait a brief moment for background security verification, then try again.");
-                return;
-            }
-
-            // Step 2: Moderation Ban Check
+            // Step 1: Moderation Ban Check
             if (!compiledBannedWordsRegex) {
                 await loadBannedWords();
             }
@@ -768,7 +847,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 return;
             }
 
-            // Step 3: Flat 10-Second Cooldown Check after first 3 submissions
+            // Step 2: Flat 10-Second Cooldown Check after first 3 submissions
             const now = Date.now();
             const nextAllowedTime = parseInt(localStorage.getItem("next_allowed_submit_time") || "0", 10);
             if (now < nextAllowedTime) {
@@ -777,7 +856,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 return;
             }
 
-            // Step 4: Duplicate Verification
+            // Step 3: Duplicate Verification
             const lowerInput = rawInput.toLowerCase();
             const existingTexts = Array.from(document.querySelectorAll('.entry-text')).map(el => el.innerText.trim().toLowerCase());
             if (existingTexts.includes(lowerInput)) {
@@ -790,7 +869,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
             submitBtn.disabled = true;
 
             try {
-                // Step 5: Save Entry Row to Database
+                // Step 4: Save Entry Row to Database
                 const { error } = await db
                     .from('entries')
                     .insert([{ content: rawInput }]);
@@ -806,7 +885,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                     return;
                 }
 
-                // Step 6: Increment local submission tracker
+                // Step 5: Increment local submission tracker
                 let submitCount = parseInt(localStorage.getItem("user_submit_count") || "0", 10) + 1;
                 localStorage.setItem("user_submit_count", submitCount.toString());
 
@@ -823,7 +902,7 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
 
                 await fetchEntries();
                 
-                // Smooth scroll to the newest item inside our red box
+                // Auto-scroll to the bottom of the red box when a new entry is added
                 const listContainer = document.getElementById("entries-list");
                 listContainer.scrollTop = listContainer.scrollHeight;
             } catch (err) {
@@ -867,15 +946,13 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
         }
 
         // --- 5I. INTERSECTION OBSERVER FOR MOBILE SCROLL GLOW ---
-        // Beginner Note: Tracks when list cards are scrolled into the middle
-        // of a mobile phone screen and flashes a brief, gorgeous neon glow.
         function initMobileScrollGlow() {
             if (!('IntersectionObserver' in window)) return;
 
             const observerOptions = {
                 root: document.getElementById("entries-list"),
-                rootMargin: "-25% 0px -25% 0px", // Triggers on items in the center 50% of screen
-                threshold: 0.6
+                rootMargin: "-20% 0px -20% 0px",
+                threshold: 0.5
             };
 
             const observer = new IntersectionObserver((entries) => {
@@ -888,7 +965,6 @@ civil and criminal penalties (including under the Computer Fraud and Abuse Act,
                 });
             }, observerOptions);
 
-            // Re-bind observer targets every time database fetches new items
             const listObserver = new MutationObserver(() => {
                 const items = document.querySelectorAll('.entry-item');
                 items.forEach(item => observer.observe(item));
